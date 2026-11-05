@@ -17,6 +17,7 @@ export const LANGUAGE_OPTIONS: LanguageOption[] = [
 
 export interface TranslationDictionary {
   nav: {
+    home: string;
     about: string;
     services: string;
     technology: string;
@@ -125,6 +126,7 @@ export interface TranslationDictionary {
 export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
   en: {
     nav: {
+      home: 'Home',
       about: 'About',
       services: 'Services',
       technology: 'Technology',
@@ -249,6 +251,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
   },
   hi: {
     nav: {
+      home: 'होम',
       about: 'हमारे बारे में',
       services: 'सेवाएं',
       technology: 'तकनीक',
@@ -373,6 +376,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
   },
   kn: {
     nav: {
+      home: 'ಮುಖಪುಟ',
       about: 'ನಮ್ಮ ಬಗ್ಗೆ',
       services: 'ಸೇವೆಗಳು',
       technology: 'ತಂತ್ರಜ್ಞಾನ',
@@ -497,6 +501,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
   },
   ta: {
     nav: {
+      home: 'முகப்பு',
       about: 'எங்களைப் பற்றி',
       services: 'சேவைகள்',
       technology: 'தொழில்நுட்பம்',
@@ -621,6 +626,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
   },
   te: {
     nav: {
+      home: 'హోమ్',
       about: 'మా గురించి',
       services: 'సేవలు',
       technology: 'టెక్నాలజీ',
