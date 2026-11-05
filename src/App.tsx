@@ -46,6 +46,11 @@ import { ParticleField } from './components/ParticleField';
 import { AnimatedCounter } from './components/AnimatedCounter';
 import { ConsultationModal } from './components/ConsultationModal';
 import { CookieConsentBanner } from './components/CookieConsentBanner';
+import { FaqSection } from './components/FaqSection';
+import { FloatingChatWidget } from './components/FloatingChatWidget';
+import { LanguageSwitcher } from './components/LanguageSwitcher';
+import { TRANSLATIONS, LanguageCode } from './data/translations';
+import { useSectionSeo } from './hooks/useSectionSeo';
 import {
   COMPANY_INFO,
   SERVICES_DATA,
@@ -63,6 +68,15 @@ const CTA_IMAGE_PATH = '/src/assets/images/cta_digital_infrastructure_1793901146
 
 export default function App() {
   const [isDark, setIsDark] = useState<boolean>(true);
+  const [lang, setLang] = useState<LanguageCode>(() => {
+    try {
+      const saved = localStorage.getItem('asma_lang_pref') as LanguageCode | null;
+      if (saved && TRANSLATIONS[saved]) return saved;
+    } catch {
+      // ignore storage errors
+    }
+    return 'en';
+  });
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
   const [serviceFilter, setServiceFilter] = useState<string>('all');
   const [techFilter, setTechFilter] = useState<string>('All');
@@ -100,6 +114,22 @@ export default function App() {
       root.classList.remove('dark');
     }
   }, [isDark]);
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
+
+  const handleLanguageChange = (newLang: LanguageCode) => {
+    setLang(newLang);
+    try {
+      localStorage.setItem('asma_lang_pref', newLang);
+    } catch {
+      // ignore storage errors
+    }
+  };
+
+  const t = TRANSLATIONS[lang];
+  const activeSeo = useSectionSeo();
 
   const openConsultation = (serviceTitle?: string) => {
     if (serviceTitle) {
@@ -199,44 +229,67 @@ export default function App() {
           >
             <a
               href="#about"
-              className="hover:text-[#0284C7] dark:hover:text-[#00D4FF] transition-colors whitespace-nowrap shrink-0"
+              className={`transition-colors whitespace-nowrap shrink-0 ${
+                activeSeo.sectionId === 'about'
+                  ? 'text-[#0284C7] dark:text-[#00D4FF] font-semibold underline underline-offset-8 decoration-2'
+                  : 'hover:text-[#0284C7] dark:hover:text-[#00D4FF]'
+              }`}
             >
-              About
+              {t.nav.about}
             </a>
             <a
               href="#services"
-              className="hover:text-[#0284C7] dark:hover:text-[#00D4FF] transition-colors whitespace-nowrap shrink-0"
+              className={`transition-colors whitespace-nowrap shrink-0 ${
+                activeSeo.sectionId === 'services' || activeSeo.sectionId === 'why-us'
+                  ? 'text-[#0284C7] dark:text-[#00D4FF] font-semibold underline underline-offset-8 decoration-2'
+                  : 'hover:text-[#0284C7] dark:hover:text-[#00D4FF]'
+              }`}
             >
-              Services
+              {t.nav.services}
             </a>
             <a
               href="#technology"
-              className="hover:text-[#0284C7] dark:hover:text-[#00D4FF] transition-colors whitespace-nowrap shrink-0"
+              className={`transition-colors whitespace-nowrap shrink-0 ${
+                activeSeo.sectionId === 'technology'
+                  ? 'text-[#0284C7] dark:text-[#00D4FF] font-semibold underline underline-offset-8 decoration-2'
+                  : 'hover:text-[#0284C7] dark:hover:text-[#00D4FF]'
+              }`}
             >
-              Technology
+              {t.nav.technology}
             </a>
             <a
               href="#industries"
-              className="hover:text-[#0284C7] dark:hover:text-[#00D4FF] transition-colors whitespace-nowrap shrink-0"
+              className={`transition-colors whitespace-nowrap shrink-0 ${
+                activeSeo.sectionId === 'industries' ||
+                activeSeo.sectionId === 'testimonials' ||
+                activeSeo.sectionId === 'faq'
+                  ? 'text-[#0284C7] dark:text-[#00D4FF] font-semibold underline underline-offset-8 decoration-2'
+                  : 'hover:text-[#0284C7] dark:hover:text-[#00D4FF]'
+              }`}
             >
-              Industries
+              {t.nav.industries}
             </a>
             <a
               href="#contact"
-              className="hover:text-[#0284C7] dark:hover:text-[#00D4FF] transition-colors whitespace-nowrap shrink-0"
+              className={`transition-colors whitespace-nowrap shrink-0 ${
+                activeSeo.sectionId === 'contact'
+                  ? 'text-[#0284C7] dark:text-[#00D4FF] font-semibold underline underline-offset-8 decoration-2'
+                  : 'hover:text-[#0284C7] dark:hover:text-[#00D4FF]'
+              }`}
             >
-              Contact
+              {t.nav.contact}
             </a>
           </nav>
 
-          {/* Zone 3: 1 Primary Action */}
-          <div className="flex items-center gap-3 shrink-0">
+          {/* Zone 3: Language Switcher & Primary Action */}
+          <div className="flex items-center gap-2.5 shrink-0">
+            <LanguageSwitcher currentLang={lang} onChangeLang={handleLanguageChange} />
             <button
               type="button"
               onClick={() => openConsultation()}
               className="hidden sm:inline-flex items-center justify-center rounded-lg bg-[#071A3D] dark:bg-[#00D4FF] px-4 py-2 text-xs font-semibold text-white dark:text-[#040D21] hover:bg-[#0B2559] dark:hover:bg-[#00FFFF] transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-sm"
             >
-              Get Consultation
+              {t.nav.getConsultation}
             </button>
             <button
               type="button"
@@ -258,35 +311,35 @@ export default function App() {
                 onClick={() => setMobileMenuOpen(false)}
                 className="py-1.5 hover:text-[#00D4FF]"
               >
-                About Us
+                {t.nav.about}
               </a>
               <a
                 href="#services"
                 onClick={() => setMobileMenuOpen(false)}
                 className="py-1.5 hover:text-[#00D4FF]"
               >
-                Services
+                {t.nav.services}
               </a>
               <a
                 href="#technology"
                 onClick={() => setMobileMenuOpen(false)}
                 className="py-1.5 hover:text-[#00D4FF]"
               >
-                Technology Stack
+                {t.nav.technology}
               </a>
               <a
                 href="#industries"
                 onClick={() => setMobileMenuOpen(false)}
                 className="py-1.5 hover:text-[#00D4FF]"
               >
-                Industry Solutions
+                {t.nav.industries}
               </a>
               <a
                 href="#contact"
                 onClick={() => setMobileMenuOpen(false)}
                 className="py-1.5 hover:text-[#00D4FF]"
               >
-                Contact
+                {t.nav.contact}
               </a>
             </div>
             <div className="pt-2 flex items-center gap-3">
@@ -298,7 +351,7 @@ export default function App() {
                 }}
                 className="flex-1 rounded-lg bg-[#00D4FF] py-2.5 text-center text-xs font-semibold text-[#040D21]"
               >
-                Get Consultation
+                {t.nav.getConsultation}
               </button>
               <button
                 type="button"
@@ -306,7 +359,7 @@ export default function App() {
                 className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-700 px-3 py-2.5 text-xs font-medium text-slate-700 dark:text-slate-200"
               >
                 {isDark ? <Sun className="h-4 w-4 text-[#00D4FF]" /> : <Moon className="h-4 w-4" />}
-                <span>{isDark ? 'Light' : 'Dark'}</span>
+                <span>{isDark ? t.hero.lightMode : t.hero.darkMode}</span>
               </button>
             </div>
           </div>
@@ -334,7 +387,7 @@ export default function App() {
             <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-slate-200/70 dark:border-slate-800/80 pb-4 text-xs text-slate-600 dark:text-slate-400">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="font-semibold text-[#0284C7] dark:text-[#00D4FF]">
-                  {COMPANY_INFO.tagline}
+                  {t.hero.tagline}
                 </span>
                 <span aria-hidden="true">·</span>
                 <span>AI Solutions</span>
@@ -365,12 +418,12 @@ export default function App() {
                   {isDark ? (
                     <>
                       <Sun className="h-3.5 w-3.5 text-[#00D4FF]" />
-                      <span>Light Mode</span>
+                      <span>{t.hero.lightMode}</span>
                     </>
                   ) : (
                     <>
                       <Moon className="h-3.5 w-3.5 text-[#071A3D]" />
-                      <span>Dark Mode</span>
+                      <span>{t.hero.darkMode}</span>
                     </>
                   )}
                 </button>
@@ -387,7 +440,7 @@ export default function App() {
                 className="lg:col-span-6 flex flex-col justify-center"
               >
                 <div className="text-xs font-medium text-slate-500 dark:text-slate-400 mb-3">
-                  ASMA Intelligent Systems · Enterprise Technology Partner
+                  {t.hero.partnerKicker}
                 </div>
 
                 <h1
@@ -397,14 +450,14 @@ export default function App() {
                     textWrap: 'balance',
                   }}
                 >
-                  Transforming Businesses Through{' '}
+                  {t.hero.headlinePrefix}{' '}
                   <span className="bg-gradient-to-r from-[#0284C7] via-[#00D4FF] to-[#00FFFF] bg-clip-text text-transparent">
-                    Intelligent Technology
+                    {t.hero.headlineHighlight}
                   </span>
                 </h1>
 
                 <p className="mt-6 text-base sm:text-lg leading-relaxed text-slate-600 dark:text-slate-300 max-w-xl">
-                  {COMPANY_INFO.heroSubheadline}
+                  {t.hero.subheadline}
                 </p>
 
                 {/* Primary & Secondary CTAs */}
@@ -414,7 +467,7 @@ export default function App() {
                     onClick={() => openConsultation()}
                     className="inline-flex items-center justify-center gap-2.5 rounded-lg bg-[#00D4FF] px-6 py-3.5 text-sm font-semibold text-[#040D21] shadow-lg shadow-[#00D4FF]/20 hover:bg-[#00FFFF] transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer"
                   >
-                    <span>Get Consultation</span>
+                    <span>{t.hero.ctaPrimary}</span>
                     <ArrowRight className="h-4 w-4" />
                   </button>
 
@@ -422,7 +475,7 @@ export default function App() {
                     href="#services"
                     className="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white/70 dark:bg-[#071A3D]/60 px-6 py-3.5 text-sm font-semibold text-slate-800 dark:text-slate-100 hover:border-[#00D4FF] dark:hover:border-[#00D4FF] transition-colors whitespace-nowrap shrink-0"
                   >
-                    <span>Explore Services</span>
+                    <span>{t.hero.ctaSecondary}</span>
                   </a>
                 </div>
 
@@ -433,7 +486,7 @@ export default function App() {
                       99.99%
                     </div>
                     <div className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-                      Cloud Uptime SLA
+                      {t.hero.statUptime}
                     </div>
                   </div>
                   <div>
@@ -441,7 +494,7 @@ export default function App() {
                       ISO 27001
                     </div>
                     <div className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-                      Zero-Trust Security
+                      {t.hero.statSecurity}
                     </div>
                   </div>
                   <div>
@@ -449,7 +502,7 @@ export default function App() {
                       24/7
                     </div>
                     <div className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-                      Global NOC &amp; SOC
+                      {t.hero.statNoc}
                     </div>
                   </div>
                 </div>
@@ -565,14 +618,14 @@ export default function App() {
               <div className="lg:col-span-6 flex flex-col justify-between">
                 <div>
                   <div className="text-xs font-medium text-[#0284C7] dark:text-[#00D4FF]">
-                    01 · Corporate Profile &amp; Strategic Mandate
+                    {t.about.kicker}
                   </div>
                   <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
-                    Who We Are
+                    {t.about.title}
                   </h2>
 
                   <p className="mt-5 text-base leading-relaxed text-slate-600 dark:text-slate-300">
-                    {COMPANY_INFO.aboutContent}
+                    {t.about.content}
                   </p>
 
                   {/* Interactive Segmented Control for Mission / Vision / Engineering Governance */}
@@ -593,7 +646,7 @@ export default function App() {
                             : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                         }`}
                       >
-                        Company Mission
+                        {t.about.tabMission}
                       </button>
                       <button
                         type="button"
@@ -606,7 +659,7 @@ export default function App() {
                             : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                         }`}
                       >
-                        Vision Statement
+                        {t.about.tabVision}
                       </button>
                       <button
                         type="button"
@@ -619,7 +672,7 @@ export default function App() {
                             : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                         }`}
                       >
-                        Architecture Standards
+                        {t.about.tabGovernance}
                       </button>
                     </div>
 
@@ -628,10 +681,10 @@ export default function App() {
                         <div>
                           <div className="flex items-center gap-2 text-sm font-semibold text-slate-900 dark:text-white">
                             <Compass className="h-4 w-4 text-[#0284C7] dark:text-[#00D4FF]" />
-                            <span>Our Mission</span>
+                            <span>{t.about.missionTitle}</span>
                           </div>
                           <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                            {COMPANY_INFO.mission}
+                            {t.about.missionText}
                           </p>
                         </div>
                       )}
@@ -639,10 +692,10 @@ export default function App() {
                         <div>
                           <div className="flex items-center gap-2 text-sm font-semibold text-slate-900 dark:text-white">
                             <Sparkles className="h-4 w-4 text-[#0284C7] dark:text-[#00D4FF]" />
-                            <span>Our Vision</span>
+                            <span>{t.about.visionTitle}</span>
                           </div>
                           <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                            {COMPANY_INFO.vision}
+                            {t.about.visionText}
                           </p>
                         </div>
                       )}
@@ -650,10 +703,10 @@ export default function App() {
                         <div>
                           <div className="flex items-center gap-2 text-sm font-semibold text-slate-900 dark:text-white">
                             <Award className="h-4 w-4 text-[#0284C7] dark:text-[#00D4FF]" />
-                            <span>Enterprise Delivery Assurance</span>
+                            <span>{t.about.governanceTitle}</span>
                           </div>
                           <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                            Every system engineered by ASMA undergoes automated security posture verification, multi-region failover testing, and executive SLA governance from day one.
+                            {t.about.governanceText}
                           </p>
                         </div>
                       )}
@@ -665,18 +718,18 @@ export default function App() {
                 <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-6 pt-6 border-t border-slate-200 dark:border-slate-800">
                   <div>
                     <h3 className="font-display text-sm font-bold text-slate-900 dark:text-white">
-                      Mission-Critical Focus
+                      {t.about.focusTitle}
                     </h3>
                     <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
-                      Aligning neural AI automation, resilient cloud infrastructure, and proactive cyber defense with measurable business KPIs.
+                      {t.about.focusText}
                     </p>
                   </div>
                   <div>
                     <h3 className="font-display text-sm font-bold text-slate-900 dark:text-white">
-                      Future-Proof Engineering
+                      {t.about.futureTitle}
                     </h3>
                     <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
-                      Modular, vendor-agnostic architectures designed to scale effortlessly across hybrid cloud and global enterprise footprints.
+                      {t.about.futureText}
                     </p>
                   </div>
                 </div>
@@ -746,16 +799,16 @@ export default function App() {
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
               <div>
                 <div className="text-xs font-medium text-[#0284C7] dark:text-[#00D4FF]">
-                  02 · Core Engineering Practices
+                  {t.services.kicker}
                 </div>
                 <h2
                   className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white"
                   style={{ textWrap: 'balance' }}
                 >
-                  Comprehensive Enterprise Technology Solutions
+                  {t.services.title}
                 </h2>
                 <p className="mt-3 max-w-2xl text-base text-slate-600 dark:text-slate-300">
-                  Five specialized technology practices engineered to modernize legacy estates, automate complex workflows, and defend mission-critical infrastructure.
+                  {t.services.subtitle}
                 </p>
               </div>
 
@@ -766,7 +819,7 @@ export default function App() {
                 aria-label="Filter Services by Practice"
               >
                 {[
-                  { id: 'all', label: 'All Services' },
+                  { id: 'all', label: t.services.filterAll },
                   { id: 'ai', label: 'AI Solutions' },
                   { id: 'cloud', label: 'Cloud & DevOps' },
                   { id: 'security', label: 'Cybersecurity' },
@@ -825,7 +878,7 @@ export default function App() {
                     {/* Core Sub-Services List */}
                     <div className="mt-6 pt-5 border-t border-slate-100 dark:border-slate-800/80">
                       <div className="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-3">
-                        Specialized Capabilities
+                        {t.services.capabilitiesLabel}
                       </div>
                       <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                         {service.capabilities.map((cap) => (
@@ -857,7 +910,9 @@ export default function App() {
                       onClick={() => openConsultation(service.title)}
                       className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-900 dark:text-[#00D4FF] group-hover:text-[#0284C7] dark:group-hover:text-[#00FFFF] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                     >
-                      <span>Consult on {service.shortTitle}</span>
+                      <span>
+                        {t.services.consultPrefix} {service.shortTitle}
+                      </span>
                       <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
                     </button>
                   </div>
@@ -875,13 +930,13 @@ export default function App() {
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="max-w-3xl">
               <div className="text-xs font-medium text-[#0284C7] dark:text-[#00D4FF]">
-                03 · Proven Operational Excellence
+                {t.whyUs.kicker}
               </div>
               <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
-                Why Leading Organizations Choose ASMA Intelligent Systems
+                {t.whyUs.title}
               </h2>
               <p className="mt-3 text-base text-slate-600 dark:text-slate-300">
-                Measured by production uptime, security resilience, and long-term client partnerships across global enterprise deployments.
+                {t.whyUs.subtitle}
               </p>
             </div>
 
@@ -911,7 +966,7 @@ export default function App() {
                         />
                       </div>
                       <h3 className="mt-2 font-display text-lg font-bold text-[#0284C7] dark:text-[#00D4FF]">
-                        {stat.label}
+                        {t.whyUs.statsLabels[idx] || stat.label}
                       </h3>
                     </div>
                     <p className="mt-3 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
@@ -933,13 +988,13 @@ export default function App() {
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
               <div>
                 <div className="text-xs font-medium text-[#0284C7] dark:text-[#00D4FF]">
-                  04 · Enterprise Technology Stack
+                  {t.technology.kicker}
                 </div>
                 <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
-                  Built on Modern, Cloud-Native &amp; AI Foundations
+                  {t.technology.title}
                 </h2>
                 <p className="mt-3 max-w-2xl text-base text-slate-600 dark:text-slate-300">
-                  Select any technology in our core stack to inspect how ASMA engineers deploy it across production workloads.
+                  {t.technology.subtitle}
                 </p>
               </div>
 
@@ -1007,7 +1062,7 @@ export default function App() {
               {/* Selected Technology Architecture Spotlight Panel */}
               <div className="lg:col-span-4 rounded-2xl border border-slate-200 dark:border-[#00D4FF]/30 bg-white dark:bg-[#071A3D]/80 p-7">
                 <div className="text-xs font-medium text-[#0284C7] dark:text-[#00D4FF]">
-                  Architecture Specification · {selectedTech.domain}
+                  {t.technology.specKicker} · {selectedTech.domain}
                 </div>
                 <h3 className="mt-2 font-display text-2xl font-bold text-slate-900 dark:text-white">
                   {selectedTech.name}
@@ -1024,7 +1079,9 @@ export default function App() {
                     onClick={() => openConsultation(`${selectedTech.name} Architecture`)}
                     className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-[#071A3D] dark:bg-[#00D4FF] px-4 py-2.5 text-xs font-semibold text-white dark:text-[#040D21] hover:bg-[#0B2559] dark:hover:bg-[#00FFFF] transition-colors cursor-pointer"
                   >
-                    <span>Discuss {selectedTech.name} Integration</span>
+                    <span>
+                      {t.technology.discussPrefix} {selectedTech.name}
+                    </span>
                     <ArrowRight className="h-3.5 w-3.5" />
                   </button>
                 </div>
@@ -1041,13 +1098,13 @@ export default function App() {
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="max-w-3xl">
               <div className="text-xs font-medium text-[#0284C7] dark:text-[#00D4FF]">
-                05 · Sector-Specific Verticals
+                {t.industries.kicker}
               </div>
               <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
-                Industry Solutions Engineered for Compliance &amp; Scale
+                {t.industries.title}
               </h2>
               <p className="mt-3 text-base text-slate-600 dark:text-slate-300">
-                Domain-tailored AI, cloud, and cybersecurity blueprints across eight vital economic sectors.
+                {t.industries.subtitle}
               </p>
             </div>
 
@@ -1102,7 +1159,7 @@ export default function App() {
 
                   <div className="mt-6 space-y-2">
                     <div className="text-xs font-semibold text-slate-500 dark:text-slate-400">
-                      Key Vertical Deliverables
+                      {t.industries.deliverablesLabel}
                     </div>
                     {selectedIndustry.solutions.map((sol) => (
                       <div
@@ -1118,7 +1175,7 @@ export default function App() {
 
                 <div className="mt-8 pt-5 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-4">
                   <div>
-                    <div className="text-xs text-slate-500 dark:text-slate-400">Verified Sector Impact</div>
+                    <div className="text-xs text-slate-500 dark:text-slate-400">{t.industries.impactLabel}</div>
                     <div className="font-mono text-xs font-semibold text-[#0284C7] dark:text-[#00FFFF]">
                       {selectedIndustry.outcomeMetric}
                     </div>
@@ -1128,7 +1185,7 @@ export default function App() {
                     onClick={() => openConsultation(`${selectedIndustry.name} Industry Solutions`)}
                     className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-900 dark:text-[#00D4FF] hover:underline whitespace-nowrap cursor-pointer"
                   >
-                    <span>Explore {selectedIndustry.name} Case Studies</span>
+                    <span>{t.industries.exploreCaseStudies}</span>
                     <ArrowRight className="h-3.5 w-3.5" />
                   </button>
                 </div>
@@ -1146,10 +1203,10 @@ export default function App() {
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
               <div>
                 <div className="text-xs font-medium text-[#0284C7] dark:text-[#00D4FF]">
-                  06 · Executive Endorsements
+                  {t.testimonials.kicker}
                 </div>
                 <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
-                  Client Testimonials &amp; Verified Outcomes
+                  {t.testimonials.title}
                 </h2>
               </div>
 
@@ -1190,7 +1247,7 @@ export default function App() {
                         <Star key={i} className="h-4 w-4 fill-amber-400 text-amber-400" />
                       ))}
                       <span className="ml-2 font-mono text-xs text-slate-600 dark:text-slate-300 tabular-nums">
-                        5.0 / 5.0 Verified Executive Review
+                        {t.testimonials.verifiedReview}
                       </span>
                     </div>
                     <span className="text-xs font-medium text-[#0284C7] dark:text-[#00D4FF]">
@@ -1251,6 +1308,9 @@ export default function App() {
           </div>
         </section>
 
+        {/* FAQ SECTION (Glassmorphism Accordion) */}
+        <FaqSection onOpenConsultation={openConsultation} />
+
         {/* 8. CALL TO ACTION SECTION */}
         <section className="relative overflow-hidden py-20 lg:py-28 border-b border-slate-200/80 dark:border-slate-800/80 bg-[#040D21] text-white">
           {/* Generated Futuristic Technology Scene Background */}
@@ -1270,16 +1330,16 @@ export default function App() {
 
           <div className="relative mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 text-center">
             <div className="text-xs font-medium text-[#00D4FF]">
-              ASMA Intelligent Systems · Enterprise Transformation Advisory
+              {t.cta.kicker}
             </div>
             <h2
               className="mt-3 font-display text-3xl sm:text-5xl font-bold tracking-tight text-white"
               style={{ textWrap: 'balance' }}
             >
-              Ready to Accelerate Your Digital Transformation?
+              {t.cta.headline}
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-base sm:text-lg text-slate-300">
-              Partner with our principal AI, Cloud, Cybersecurity, Infrastructure, and Software architects to design a resilient roadmap tailored to your organization.
+              {t.cta.subtitle}
             </p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
               <button
@@ -1287,7 +1347,7 @@ export default function App() {
                 onClick={() => openConsultation()}
                 className="inline-flex items-center justify-center gap-2.5 rounded-lg bg-[#00D4FF] px-7 py-4 text-sm font-semibold text-[#040D21] shadow-lg shadow-[#00D4FF]/25 hover:bg-[#00FFFF] transition-all cursor-pointer whitespace-nowrap"
               >
-                <span>Schedule a Free Consultation</span>
+                <span>{t.cta.button}</span>
                 <ArrowRight className="h-4 w-4" />
               </button>
               <a
@@ -1295,7 +1355,9 @@ export default function App() {
                 className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/20 bg-white/5 backdrop-blur-md px-6 py-4 text-sm font-semibold text-white hover:border-[#00D4FF] transition-colors whitespace-nowrap"
               >
                 <Phone className="h-4 w-4 text-[#00D4FF]" />
-                <span>Call {COMPANY_INFO.phone}</span>
+                <span>
+                  {t.cta.callPrefix} {COMPANY_INFO.phone}
+                </span>
               </a>
             </div>
           </div>
@@ -1308,13 +1370,13 @@ export default function App() {
               {/* Left Column: Contact Form */}
               <div className="lg:col-span-7 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#071A3D]/60 p-7 sm:p-10">
                 <div className="text-xs font-medium text-[#0284C7] dark:text-[#00D4FF]">
-                  07 · Direct Enterprise Inquiry
+                  {t.contact.kicker}
                 </div>
                 <h2 className="mt-2 font-display text-3xl font-bold text-slate-900 dark:text-white">
-                  Connect With Our Engineering Team
+                  {t.contact.title}
                 </h2>
                 <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
-                  Submit your project specifications or call our direct line at{' '}
+                  {t.contact.subtitlePrefix}{' '}
                   <a
                     href={COMPANY_INFO.phoneHref}
                     className="font-mono font-semibold text-[#0284C7] dark:text-[#00D4FF] hover:underline"
@@ -1360,7 +1422,7 @@ export default function App() {
                           htmlFor="contact-name"
                           className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5"
                         >
-                          Name *
+                          {t.contact.nameLabel}
                         </label>
                         <input
                           id="contact-name"
@@ -1377,7 +1439,7 @@ export default function App() {
                           htmlFor="contact-email"
                           className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5"
                         >
-                          Email *
+                          {t.contact.emailLabel}
                         </label>
                         <input
                           id="contact-email"
@@ -1397,7 +1459,7 @@ export default function App() {
                           htmlFor="contact-phone"
                           className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5"
                         >
-                          Phone Number *
+                          {t.contact.phoneLabel}
                         </label>
                         <input
                           id="contact-phone"
@@ -1414,7 +1476,7 @@ export default function App() {
                           htmlFor="contact-company"
                           className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5"
                         >
-                          Company
+                          {t.contact.companyLabel}
                         </label>
                         <input
                           id="contact-company"
@@ -1432,7 +1494,7 @@ export default function App() {
                         htmlFor="contact-message"
                         className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5"
                       >
-                        Message *
+                        {t.contact.messageLabel}
                       </label>
                       <textarea
                         id="contact-message"
@@ -1450,7 +1512,7 @@ export default function App() {
                       className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#00D4FF] px-6 py-3.5 text-sm font-semibold text-[#040D21] hover:bg-[#00FFFF] transition-colors cursor-pointer whitespace-nowrap"
                     >
                       <Send className="h-4 w-4" />
-                      <span>Submit Enterprise Inquiry</span>
+                      <span>{t.contact.submitButton}</span>
                     </button>
                   </form>
                 )}
@@ -1460,7 +1522,7 @@ export default function App() {
               <div className="lg:col-span-5 space-y-6">
                 <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#071A3D]/60 p-7">
                   <h3 className="font-display text-lg font-bold text-slate-900 dark:text-white">
-                    Direct Corporate Channels
+                    {t.contact.directChannelsTitle}
                   </h3>
                   <div className="mt-5 space-y-4 text-sm">
                     <div className="flex items-start gap-3.5">
@@ -1515,7 +1577,7 @@ export default function App() {
                   {/* Social Media Icons: Facebook, Instagram, LinkedIn, YouTube */}
                   <div className="mt-6 pt-5 border-t border-slate-200 dark:border-slate-800">
                     <div className="text-xs font-medium text-slate-500 dark:text-slate-400 mb-3">
-                      Connect on Social Channels
+                      {t.contact.socialLabel}
                     </div>
                     <div className="flex items-center gap-3">
                       {[
@@ -1574,7 +1636,7 @@ export default function App() {
                 <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#071A3D]/60 overflow-hidden">
                   <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 px-5 py-3">
                     <span className="text-xs font-semibold text-slate-800 dark:text-slate-200">
-                      Interactive Location Map
+                      {t.contact.mapTitle}
                     </span>
                     <div className="flex items-center gap-1">
                       {[
@@ -1646,7 +1708,7 @@ export default function App() {
                           onClick={() => openConsultation('On-Site Executive Briefing')}
                           className="rounded-lg bg-[#00D4FF] px-3 py-1.5 text-[11px] font-semibold text-[#040D21] hover:bg-[#00FFFF] whitespace-nowrap shrink-0 cursor-pointer"
                         >
-                          Book Visit
+                          {t.contact.bookVisit}
                         </button>
                       </div>
                     </div>
@@ -1664,9 +1726,9 @@ export default function App() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-slate-200 dark:border-slate-800/80">
             {/* Column 1: Brand & Overview */}
             <div className="lg:col-span-4 space-y-4">
-              <BrandLogo compact={false} />
+              <BrandLogo showOfficialCard />
               <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-400 max-w-sm">
-                Delivering enterprise-grade Artificial Intelligence, Cloud &amp; DevOps, Cybersecurity, IT Infrastructure Management, and Custom Software Engineering.
+                {t.footer.description}
               </p>
               <div className="pt-1 font-mono text-xs text-slate-700 dark:text-slate-300">
                 Direct Line:{' '}
@@ -1682,17 +1744,17 @@ export default function App() {
             {/* Column 2: Quick Links */}
             <div className="lg:col-span-2 space-y-3">
               <div className="font-display text-xs font-bold text-slate-900 dark:text-white">
-                Quick Links
+                {t.footer.quickLinks}
               </div>
               <ul className="space-y-2 text-xs text-slate-600 dark:text-slate-400">
                 <li>
                   <a href="#about" className="hover:text-[#0284C7] dark:hover:text-[#00D4FF]">
-                    Who We Are
+                    {t.about.title}
                   </a>
                 </li>
                 <li>
                   <a href="#services" className="hover:text-[#0284C7] dark:hover:text-[#00D4FF]">
-                    Core Services
+                    {t.nav.services}
                   </a>
                 </li>
                 <li>
@@ -1702,17 +1764,17 @@ export default function App() {
                 </li>
                 <li>
                   <a href="#technology" className="hover:text-[#0284C7] dark:hover:text-[#00D4FF]">
-                    Technology Stack
+                    {t.nav.technology}
                   </a>
                 </li>
                 <li>
                   <a href="#industries" className="hover:text-[#0284C7] dark:hover:text-[#00D4FF]">
-                    Industry Solutions
+                    {t.nav.industries}
                   </a>
                 </li>
                 <li>
                   <a href="#testimonials" className="hover:text-[#0284C7] dark:hover:text-[#00D4FF]">
-                    Client Testimonials
+                    Testimonials
                   </a>
                 </li>
               </ul>
@@ -1721,7 +1783,7 @@ export default function App() {
             {/* Column 3: Services */}
             <div className="lg:col-span-3 space-y-3">
               <div className="font-display text-xs font-bold text-slate-900 dark:text-white">
-                Services
+                {t.footer.services}
               </div>
               <ul className="space-y-2 text-xs text-slate-600 dark:text-slate-400">
                 {SERVICES_DATA.map((s) => (
@@ -1741,7 +1803,7 @@ export default function App() {
             {/* Column 4: Contact Information & Social Links */}
             <div className="lg:col-span-3 space-y-3">
               <div className="font-display text-xs font-bold text-slate-900 dark:text-white">
-                Contact Information
+                {t.footer.contactInfo}
               </div>
               <div className="space-y-2 text-xs text-slate-600 dark:text-slate-400">
                 <div>Phone: {COMPANY_INFO.phone}</div>
@@ -1769,16 +1831,16 @@ export default function App() {
           </div>
 
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
-            <div>© 2026 ASMA Intelligent Systems. All Rights Reserved.</div>
+            <div>{t.footer.rights}</div>
             <div className="flex items-center gap-4">
-              <span>Intelligence That Drives Innovation</span>
+              <span>{t.hero.tagline}</span>
               <span aria-hidden="true">·</span>
               <button
                 type="button"
                 onClick={() => openConsultation()}
                 className="font-medium text-[#0284C7] dark:text-[#00D4FF] hover:underline cursor-pointer"
               >
-                Schedule Consultation
+                {t.footer.scheduleConsultation}
               </button>
             </div>
           </div>
@@ -1794,6 +1856,9 @@ export default function App() {
 
       {/* Discreet Glassmorphic Cookie Consent Banner */}
       <CookieConsentBanner />
+
+      {/* Floating Glassmorphic AI Consultation Chat Widget */}
+      <FloatingChatWidget />
     </div>
   );
 }

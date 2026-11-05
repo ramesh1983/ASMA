@@ -3,47 +3,67 @@ import React from 'react';
 interface BrandLogoProps {
   className?: string;
   compact?: boolean;
+  showOfficialCard?: boolean;
 }
 
-export const BrandLogo: React.FC<BrandLogoProps> = ({ className = '', compact = true }) => {
+export const BrandLogo: React.FC<BrandLogoProps> = ({
+  className = '',
+  compact = true,
+  showOfficialCard = false,
+}) => {
+  if (showOfficialCard) {
+    return (
+      <div className={`inline-flex flex-col gap-3 ${className}`}>
+        <img
+          src="/assets/aistudio/ASMA_86ea6f4f.jpeg"
+          alt="ASMA Intelligent Systems – Intelligence That Drives Innovation"
+          className="h-auto w-full max-w-xs rounded-xl border border-[#00D4FF]/40 shadow-lg shadow-[#00D4FF]/10 object-contain"
+        />
+      </div>
+    );
+  }
+
   return (
     <span className={`inline-flex items-center gap-3 whitespace-nowrap shrink-0 select-none ${className}`}>
       <svg
-        width="34"
+        width="38"
         height="34"
-        viewBox="0 0 40 40"
+        viewBox="0 0 48 40"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         className="shrink-0"
         aria-hidden="true"
       >
         <defs>
-          <linearGradient id="asma-grad-primary" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#00FFFF" />
-            <stop offset="55%" stopColor="#00D4FF" />
-            <stop offset="100%" stopColor="#0284C7" />
-          </linearGradient>
-          <linearGradient id="asma-grad-core" x1="8" y1="8" x2="32" y2="32" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#071A3D" />
-            <stop offset="100%" stopColor="#0B2559" />
+          <linearGradient id="asma-loop-cyan" x1="6" y1="32" x2="42" y2="10" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#FFFFFF" />
+            <stop offset="45%" stopColor="#00D4FF" />
+            <stop offset="100%" stopColor="#00FFFF" />
           </linearGradient>
         </defs>
-        {/* Outer precision hexagon */}
+        {/* Continuous stylized 'A' apex loop inspired by the official ASMA mark */}
         <path
-          d="M20 2.5L35.5 11.25V28.75L20 37.5L4.5 28.75V11.25L20 2.5Z"
-          fill="url(#asma-grad-core)"
-          stroke="url(#asma-grad-primary)"
-          strokeWidth="2"
+          d="M22 6C17.5 6 12.5 14 8.5 23.5C6.2 29 9.5 33.5 14.5 31.5C19.5 29.5 27.5 22 36 16.5"
+          stroke="#FFFFFF"
+          className="stroke-slate-900 dark:stroke-white"
+          strokeWidth="4.2"
+          strokeLinecap="round"
         />
-        {/* Inner stylized 'A' neural circuit apex */}
         <path
-          d="M20 9L29.5 28H25.2L23.1 23.5H16.9L14.8 28H10.5L20 9ZM21.5 19.8L20 16.2L18.5 19.8H21.5Z"
-          fill="url(#asma-grad-primary)"
+          d="M22 6C25.5 6 29.5 14.5 32.5 23.5C34.2 28.5 31 32.5 26.5 30.5C22.5 28.8 17.5 24 12.5 23.5"
+          stroke="#FFFFFF"
+          className="stroke-slate-900 dark:stroke-white"
+          strokeWidth="4"
+          strokeLinecap="round"
         />
-        {/* Orbital interconnect nodes */}
-        <circle cx="20" cy="6" r="1.5" fill="#00FFFF" />
-        <circle cx="10.5" cy="28" r="1.5" fill="#00D4FF" />
-        <circle cx="29.5" cy="28" r="1.5" fill="#00D4FF" />
+        {/* Dynamic Neon Cyan orbital sweep & node */}
+        <path
+          d="M11 31C18 26.5 27.5 19.5 39 14.5"
+          stroke="url(#asma-loop-cyan)"
+          strokeWidth="4.5"
+          strokeLinecap="round"
+        />
+        <circle cx="40.5" cy="14" r="4" fill="#00FFFF" />
       </svg>
       {compact ? (
         <span className="font-display text-lg font-bold tracking-tight text-slate-900 dark:text-white">
@@ -54,7 +74,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({ className = '', compact = 
           <span className="font-display text-lg font-bold tracking-tight text-slate-900 dark:text-white leading-none">
             ASMA <span className="text-[#0284C7] dark:text-[#00D4FF]">Intelligent Systems</span>
           </span>
-          <span className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+          <span className="text-xs text-[#0284C7] dark:text-[#00FFFF] italic font-medium mt-1">
             Intelligence That Drives Innovation
           </span>
         </span>
