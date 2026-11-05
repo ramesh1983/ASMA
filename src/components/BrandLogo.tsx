@@ -3,25 +3,12 @@ import React from 'react';
 interface BrandLogoProps {
   className?: string;
   compact?: boolean;
-  showOfficialCard?: boolean;
 }
 
 export const BrandLogo: React.FC<BrandLogoProps> = ({
   className = '',
   compact = true,
-  showOfficialCard = false,
 }) => {
-  if (showOfficialCard) {
-    return (
-      <div className={`inline-flex flex-col gap-3 ${className}`}>
-        <img
-          src="/assets/aistudio/ASMA_86ea6f4f.jpeg"
-          alt="ASMA Intelligent Systems – Intelligence That Drives Innovation"
-          className="h-auto w-full max-w-xs rounded-xl border border-[#00D4FF]/40 shadow-lg shadow-[#00D4FF]/10 object-contain"
-        />
-      </div>
-    );
-  }
 
   return (
     <span className={`inline-flex items-center gap-3 whitespace-nowrap shrink-0 select-none ${className}`}>

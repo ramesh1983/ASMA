@@ -69,7 +69,7 @@ export const PAGE_SEO_CONFIG: Record<PageId, SectionSeoMetadata> = {
     description:
       'Schedule a free architecture consultation with ASMA Intelligent Systems. Call +91 81050 13336 or message our AI, Cloud, Cybersecurity, and Software Engineering desk.',
     keywords:
-      'Contact ASMA Intelligent Systems, Schedule IT Consultation, +91 81050 13336, Bengaluru Enterprise IT Solutions',
+      'Contact ASMA Intelligent Systems, Schedule IT Consultation, +91 81050 13336, Salem Corporate Headquarters Tamil Nadu, Bengaluru Regional Office Enterprise IT Solutions',
     canonicalPath: '#contact',
   },
 };
@@ -110,11 +110,6 @@ export function useSectionSeo(activePage: PageId): SectionSeoMetadata {
     upsertMetaTag('property', 'og:title', currentMeta.title);
     upsertMetaTag('property', 'og:description', currentMeta.description);
     upsertMetaTag('property', 'og:url', canonicalUrl);
-    upsertMetaTag(
-      'property',
-      'og:image',
-      `${window.location.origin}/assets/aistudio/ASMA_86ea6f4f.jpeg`
-    );
     upsertMetaTag('name', 'twitter:title', currentMeta.title);
     upsertMetaTag('name', 'twitter:description', currentMeta.description);
 

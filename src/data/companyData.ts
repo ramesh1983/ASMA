@@ -56,7 +56,8 @@ export const COMPANY_INFO = {
   phone: '+91 81050 13336',
   phoneHref: 'tel:+918105013336',
   email: 'contact@asmaintelligent.com',
-  headquarters: 'Bengaluru Technology Corridor, Karnataka, India',
+  headquarters: 'Salem, Tamil Nadu, India',
+  regionalOffice: 'Bengaluru Technology Corridor, Karnataka, India',
   heroHeadline: 'Transforming Businesses Through Intelligent Technology',
   heroSubheadline:
     'Empowering organizations with AI-driven solutions, secure digital infrastructure, cloud innovation, and world-class software engineering.',

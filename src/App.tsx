@@ -50,6 +50,8 @@ import { FaqSection } from './components/FaqSection';
 import { FloatingChatWidget } from './components/FloatingChatWidget';
 import { LanguageSwitcher } from './components/LanguageSwitcher';
 import { BreadcrumbNav } from './components/BreadcrumbNav';
+import { NavbarSearch } from './components/NavbarSearch';
+import { BackToTopButton } from './components/BackToTopButton';
 import { TRANSLATIONS, LanguageCode } from './data/translations';
 import { useSectionSeo, PageId } from './hooks/useSectionSeo';
 import {
@@ -59,6 +61,7 @@ import {
   TECH_STACK_DATA,
   INDUSTRIES_DATA,
   TESTIMONIALS_DATA,
+  ServiceItem,
   TechStackItem,
   IndustryItem,
 } from './data/companyData';
@@ -96,7 +99,7 @@ export default function App() {
   const [selectedIndustry, setSelectedIndustry] = useState<IndustryItem>(INDUSTRIES_DATA[0]);
   const [testimonialIndex, setTestimonialIndex] = useState<number>(0);
   const [aboutTab, setAboutTab] = useState<'mission' | 'vision' | 'governance'>('mission');
-  const [mapRegion, setMapRegion] = useState<'hq' | 'cloud' | 'soc'>('hq');
+  const [mapRegion, setMapRegion] = useState<'hq' | 'regional' | 'soc'>('hq');
 
   // Consultation Modal state
   const [modalOpen, setModalOpen] = useState<boolean>(false);
@@ -463,7 +466,10 @@ export default function App() {
   );
 
   const renderSubpageBanner = (kicker: string, title: string, subtitle: string) => (
-    <div className="relative overflow-hidden border-b border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-[#071A3D]/45 py-10 lg:py-14">
+    <div
+      id="page-hero-boundary"
+      className="relative overflow-hidden border-b border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-[#071A3D]/45 py-10 lg:py-14"
+    >
       <div
         className="pointer-events-none absolute -top-24 right-1/4 h-72 w-72 rounded-full bg-[#00D4FF]/10 blur-3xl"
         aria-hidden="true"
@@ -569,8 +575,29 @@ export default function App() {
             })}
           </nav>
 
-          {/* Zone 3: Language Switcher & Primary Action */}
-          <div className="flex items-center gap-2.5 shrink-0">
+          {/* Zone 3: Global Site Search, Language Switcher & Primary Action */}
+          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+            <NavbarSearch
+              onSelectService={(service: ServiceItem) => {
+                setServiceFilter(service.category);
+                navigateToPage('services');
+              }}
+              onSelectTechnology={(tech: TechStackItem) => {
+                setTechFilter('All');
+                setSelectedTech(tech);
+                navigateToPage('technology');
+              }}
+              onSelectIndustry={(industry: IndustryItem) => {
+                setSelectedIndustry(industry);
+                navigateToPage('industries');
+              }}
+              onNavigatePage={(page: PageId, subTab?: 'mission' | 'vision' | 'governance') => {
+                if (subTab) {
+                  setAboutTab(subTab);
+                }
+                navigateToPage(page);
+              }}
+            />
             <LanguageSwitcher currentLang={lang} onChangeLang={handleLanguageChange} />
             <button
               type="button"
@@ -662,7 +689,10 @@ export default function App() {
               transition={{ duration: 0.2 }}
             >
               {/* Hero Section */}
-              <section className="relative overflow-hidden border-b border-slate-200/80 dark:border-slate-800/80 pt-8 pb-20 lg:pt-12 lg:pb-28">
+              <section
+                id="page-hero-boundary"
+                className="relative overflow-hidden border-b border-slate-200/80 dark:border-slate-800/80 pt-8 pb-20 lg:pt-12 lg:pb-28"
+              >
                 <ParticleField isDark={isDark} />
                 <div
                   className="pointer-events-none absolute -top-40 left-1/4 h-96 w-96 rounded-full bg-[#00D4FF]/10 dark:bg-[#00D4FF]/15 blur-3xl"
@@ -1074,18 +1104,6 @@ export default function App() {
                             </p>
                           </div>
                         </div>
-                      </div>
-
-                      {/* Official Uploaded Brand Identity Banner Card */}
-                      <div className="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
-                        <div className="text-xs font-medium text-slate-500 dark:text-slate-400 mb-3">
-                          Official Corporate Identity · ASMA Intelligent Systems
-                        </div>
-                        <img
-                          src="/assets/aistudio/ASMA_86ea6f4f.jpeg"
-                          alt="ASMA Intelligent Systems Official Brand Identity Card"
-                          className="w-full max-w-md rounded-xl border border-[#00D4FF]/40 shadow-lg"
-                        />
                       </div>
                     </div>
 
@@ -1743,6 +1761,20 @@ export default function App() {
                               </div>
                             </div>
                           </div>
+
+                          <div className="flex items-start gap-3.5">
+                            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#00D4FF]/15 text-[#0284C7] dark:text-[#00D4FF] shrink-0">
+                              <Building2 className="h-4 w-4" />
+                            </div>
+                            <div>
+                              <div className="text-xs text-slate-500 dark:text-slate-400">
+                                Regional Office
+                              </div>
+                              <div className="font-medium text-slate-900 dark:text-white">
+                                {COMPANY_INFO.regionalOffice}
+                              </div>
+                            </div>
+                          </div>
                         </div>
 
                         <div className="mt-6 pt-5 border-t border-slate-200 dark:border-slate-800">
@@ -1806,14 +1838,14 @@ export default function App() {
                           </span>
                           <div className="flex items-center gap-1">
                             {[
-                              { id: 'hq', label: 'India HQ' },
-                              { id: 'cloud', label: 'Cloud NOC' },
+                              { id: 'hq', label: 'Salem HQ' },
+                              { id: 'regional', label: 'Bengaluru Office' },
                               { id: 'soc', label: 'Cyber SOC' },
                             ].map((loc) => (
                               <button
                                 key={loc.id}
                                 type="button"
-                                onClick={() => setMapRegion(loc.id as 'hq' | 'cloud' | 'soc')}
+                                onClick={() => setMapRegion(loc.id as 'hq' | 'regional' | 'soc')}
                                 className={`rounded px-2 py-1 text-[11px] font-medium transition-colors cursor-pointer ${
                                   mapRegion === loc.id
                                     ? 'bg-[#00D4FF] text-[#040D21] font-semibold'
@@ -1850,8 +1882,9 @@ export default function App() {
 
                           <div className="relative z-10 flex items-center justify-between">
                             <span className="font-mono text-[11px] text-[#00D4FF] tabular-nums">
-                              {mapRegion === 'hq' && '12.9716° N, 77.5946° E · Bengaluru HQ'}
-                              {mapRegion === 'cloud' && 'Multi-Region Cloud Operations Hub'}
+                              {mapRegion === 'hq' && '11.6643° N, 78.1460° E · Salem Corporate HQ'}
+                              {mapRegion === 'regional' &&
+                                '12.9716° N, 77.5946° E · Bengaluru Regional Office'}
                               {mapRegion === 'soc' && 'Zero-Trust Cyber Defense Command'}
                             </span>
                           </div>
@@ -1860,13 +1893,17 @@ export default function App() {
                             <div className="flex items-center justify-between gap-2">
                               <div>
                                 <div className="text-xs font-bold">
-                                  {mapRegion === 'hq' && 'ASMA Intelligent Systems – Corporate HQ'}
-                                  {mapRegion === 'cloud' &&
-                                    'ASMA Cloud & Kubernetes Operations Center'}
+                                  {mapRegion === 'hq' &&
+                                    'ASMA Intelligent Systems – Corporate Headquarters'}
+                                  {mapRegion === 'regional' &&
+                                    'ASMA Regional Office & Cloud Engineering Hub'}
                                   {mapRegion === 'soc' && 'ASMA 24/7 Security Operations Center'}
                                 </div>
                                 <div className="text-[11px] text-slate-300 mt-0.5">
-                                  {COMPANY_INFO.headquarters} · Tel: {COMPANY_INFO.phone}
+                                  {mapRegion === 'regional'
+                                    ? COMPANY_INFO.regionalOffice
+                                    : COMPANY_INFO.headquarters}{' '}
+                                  · Tel: {COMPANY_INFO.phone}
                                 </div>
                               </div>
                               <button
@@ -1896,7 +1933,7 @@ export default function App() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-slate-200 dark:border-slate-800/80">
             <div className="lg:col-span-4 space-y-4">
-              <BrandLogo showOfficialCard />
+              <BrandLogo compact={false} />
               <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-400 max-w-sm">
                 {t.footer.description}
               </p>
@@ -1959,7 +1996,8 @@ export default function App() {
               <div className="space-y-2 text-xs text-slate-600 dark:text-slate-400">
                 <div>Phone: {COMPANY_INFO.phone}</div>
                 <div>Email: {COMPANY_INFO.email}</div>
-                <div>Location: {COMPANY_INFO.headquarters}</div>
+                <div>Corporate HQ: {COMPANY_INFO.headquarters}</div>
+                <div>Regional Office: {COMPANY_INFO.regionalOffice}</div>
               </div>
               <div className="pt-2 flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
                 <button
@@ -2023,6 +2061,9 @@ export default function App() {
 
       {/* Discreet Glassmorphic Cookie Consent Banner */}
       <CookieConsentBanner />
+
+      {/* Smooth-Scroll Back to Top Button */}
+      <BackToTopButton />
 
       {/* Floating Glassmorphic AI Consultation Chat Widget */}
       <FloatingChatWidget />
