@@ -39,17 +39,6 @@ export interface IndustryItem {
   outcomeMetric: string;
 }
 
-export interface TestimonialItem {
-  id: string;
-  quote: string;
-  author: string;
-  role: string;
-  organization: string;
-  industry: string;
-  rating: number;
-  verifiedImpact: string;
-}
-
 export const COMPANY_INFO = {
   name: 'ASMA Intelligent Systems',
   tagline: 'Intelligence That Drives Innovation',
@@ -379,41 +368,5 @@ export const INDUSTRIES_DATA: IndustryItem[] = [
       'Transforming multi-national operations by bridging legacy core systems with modern microservices, enterprise knowledge AI, and hybrid cloud governance.',
     solutions: ['Legacy Core Modernization', 'Enterprise Copilot Ecosystems', 'Global NOC/SOC Management'],
     outcomeMetric: '42% reduction in annual infrastructure operating costs',
-  },
-];
-
-export const TESTIMONIALS_DATA: TestimonialItem[] = [
-  {
-    id: 't1',
-    quote:
-      'ASMA Intelligent Systems migrated our core financial clearing platform to a multi-region Azure Kubernetes architecture while embedding real-time fraud detection. We achieved zero downtime during cutover and cut infrastructure latency in half.',
-    author: 'Vikramaditya Rao',
-    role: 'Chief Technology Officer',
-    organization: 'Meridian FinCorp Global',
-    industry: 'Finance · Enterprise Cloud & AI',
-    rating: 5,
-    verifiedImpact: '54% Latency Reduction · Zero-Downtime Cutover',
-  },
-  {
-    id: 't2',
-    quote:
-      'Their cybersecurity and infrastructure engineering teams overhauled our hospital network across 14 facilities. Automated threat containment and HIPAA compliance auditing reduced our security audit preparation from months to days.',
-    author: 'Dr. Ananya Deshmukh',
-    role: 'VP of Digital Health & Security',
-    organization: 'Aegis Healthcare Network',
-    industry: 'Healthcare · Cybersecurity & Infrastructure',
-    rating: 5,
-    verifiedImpact: 'ISO 27001 & HIPAA Certified · <10m Threat Containment',
-  },
-  {
-    id: 't3',
-    quote:
-      'Partnering with ASMA Intelligent Systems for our predictive supply chain AI and custom ERP portal transformed our manufacturing operations. Their engineers deliver with the rigor and architectural clarity of a tier-one global consultancy.',
-    author: 'Siddharth Menon',
-    role: 'Head of Global Operations',
-    organization: 'Vanguard Precision Industries',
-    industry: 'Manufacturing · AI & Software Engineering',
-    rating: 5,
-    verifiedImpact: '31% Less Unplanned Downtime · 4.2x ROI in Year 1',
   },
 ];

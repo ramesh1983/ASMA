@@ -94,7 +94,7 @@ export const BreadcrumbNav: React.FC<BreadcrumbNavProps> = ({
   }, [activePage, homeLabel, pageLabel, subTopicLabel, baseUrl]);
 
   return (
-    <div className="border-b border-slate-200/80 dark:border-slate-800/80 bg-slate-100/80 dark:bg-[#040D21]/90 backdrop-blur-md">
+    <div className="border-b border-neutral-200/80 dark:border-neutral-800/80 bg-neutral-100/80 dark:bg-[#0A0A0A]/90 backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 sm:px-6 lg:px-8 py-3">
         {/* Semantic Breadcrumb Trail with Schema.org Microdata */}
         <nav aria-label="Breadcrumb">
@@ -115,7 +115,7 @@ export const BreadcrumbNav: React.FC<BreadcrumbNavProps> = ({
                 >
                   {index > 0 && (
                     <ChevronRight
-                      className="h-3.5 w-3.5 text-slate-400 dark:text-slate-500 shrink-0"
+                      className="h-3.5 w-3.5 text-neutral-400 dark:text-neutral-500 shrink-0"
                       aria-hidden="true"
                     />
                   )}
@@ -124,7 +124,7 @@ export const BreadcrumbNav: React.FC<BreadcrumbNavProps> = ({
                     <span
                       itemProp="name"
                       aria-current="page"
-                      className="font-semibold text-[#0284C7] dark:text-[#00D4FF] whitespace-nowrap"
+                      className="font-semibold text-[#B45309] dark:text-[#F59E0B] whitespace-nowrap"
                     >
                       {item.label}
                     </span>
@@ -138,11 +138,11 @@ export const BreadcrumbNav: React.FC<BreadcrumbNavProps> = ({
                           item.onClick();
                         }
                       }}
-                      className="inline-flex items-center gap-1.5 font-medium text-slate-600 dark:text-slate-300 hover:text-[#0284C7] dark:hover:text-[#00D4FF] transition-colors whitespace-nowrap cursor-pointer"
+                      className="inline-flex items-center gap-1.5 font-medium text-neutral-600 dark:text-neutral-300 hover:text-[#B45309] dark:hover:text-[#F59E0B] transition-colors whitespace-nowrap cursor-pointer"
                     >
                       {index === 0 && (
                         <Home
-                          className="h-3.5 w-3.5 text-[#0284C7] dark:text-[#00D4FF] shrink-0"
+                          className="h-3.5 w-3.5 text-[#B45309] dark:text-[#F59E0B] shrink-0"
                           aria-hidden="true"
                         />
                       )}
@@ -160,26 +160,26 @@ export const BreadcrumbNav: React.FC<BreadcrumbNavProps> = ({
         <div className="flex items-center gap-3 shrink-0">
           <a
             href={COMPANY_INFO.phoneHref}
-            className="hidden sm:inline-flex items-center gap-1.5 font-mono text-xs text-slate-600 dark:text-slate-300 hover:text-[#0284C7] dark:hover:text-[#00D4FF] transition-colors whitespace-nowrap"
+            className="hidden sm:inline-flex items-center gap-1.5 font-mono text-xs text-neutral-600 dark:text-neutral-300 hover:text-[#B45309] dark:hover:text-[#F59E0B] transition-colors whitespace-nowrap"
           >
-            <Phone className="h-3.5 w-3.5 text-[#0284C7] dark:text-[#00D4FF]" />
+            <Phone className="h-3.5 w-3.5 text-[#B45309] dark:text-[#F59E0B]" />
             <span>{COMPANY_INFO.phone}</span>
           </a>
 
           <button
             type="button"
             onClick={onToggleTheme}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-[#071A3D]/80 px-2.5 py-1 text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-[#00D4FF]/60 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-neutral-200 dark:border-neutral-800 bg-white/80 dark:bg-[#141414]/80 px-2.5 py-1 text-xs font-medium text-neutral-700 dark:text-neutral-200 hover:border-[#F59E0B]/60 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             aria-label="Toggle Dark or Light Mode"
           >
             {isDark ? (
               <>
-                <Sun className="h-3.5 w-3.5 text-[#00D4FF]" />
+                <Sun className="h-3.5 w-3.5 text-[#F59E0B]" />
                 <span>{lightModeLabel}</span>
               </>
             ) : (
               <>
-                <Moon className="h-3.5 w-3.5 text-[#071A3D]" />
+                <Moon className="h-3.5 w-3.5 text-[#141414]" />
                 <span>{darkModeLabel}</span>
               </>
             )}

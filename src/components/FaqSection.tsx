@@ -91,28 +91,28 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenConsultation }) =>
   return (
     <section
       id="faq"
-      className="py-20 lg:py-28 border-b border-slate-200/80 dark:border-slate-800/80 bg-slate-100/60 dark:bg-[#071A3D]/25"
+      className="py-20 lg:py-28 border-b border-neutral-200/80 dark:border-neutral-800/80 bg-neutral-100/60 dark:bg-[#141414]/25"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div>
-            <div className="text-xs font-medium text-[#0284C7] dark:text-[#00D4FF]">
+            <div className="text-xs font-medium text-[#B45309] dark:text-[#F59E0B]">
               07 · Enterprise Architecture &amp; Delivery FAQ
             </div>
             <h2
-              className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white"
+              className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-neutral-900 dark:text-white"
               style={{ textWrap: 'balance' }}
             >
               Frequently Asked Questions
             </h2>
-            <p className="mt-3 max-w-2xl text-base text-slate-600 dark:text-slate-300">
+            <p className="mt-3 max-w-2xl text-base text-neutral-600 dark:text-neutral-300">
               Clear answers regarding AI data sovereignty, zero-downtime cloud migrations, cybersecurity compliance, and 24/7 enterprise SLA governance.
             </p>
           </div>
 
           {/* Interactive Category Filter Bar */}
           <div
-            className="flex flex-wrap items-center gap-1 rounded-xl bg-slate-200/70 dark:bg-[#071A3D]/80 p-1 border border-slate-200 dark:border-slate-800"
+            className="flex flex-wrap items-center gap-1 rounded-xl bg-neutral-200/70 dark:bg-[#141414]/80 p-1 border border-neutral-200 dark:border-neutral-800"
             role="tablist"
             aria-label="Filter FAQ by topic"
           >
@@ -125,8 +125,8 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenConsultation }) =>
                 onClick={() => setActiveCategory(cat)}
                 className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   activeCategory === cat
-                    ? 'bg-white dark:bg-[#00D4FF] text-slate-900 dark:text-[#040D21] font-semibold shadow-xs'
-                    : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                    ? 'bg-white dark:bg-[#F59E0B] text-neutral-900 dark:text-[#0A0A0A] font-semibold shadow-xs'
+                    : 'text-neutral-600 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white'
                 }`}
               >
                 {cat}
@@ -145,8 +145,8 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenConsultation }) =>
                   key={faq.id}
                   className={`rounded-2xl border transition-colors backdrop-blur-md ${
                     isOpen
-                      ? 'border-[#0284C7] dark:border-[#00D4FF]/60 bg-white/95 dark:bg-[#071A3D]/75 shadow-md'
-                      : 'border-slate-200 dark:border-slate-800/90 bg-white/75 dark:bg-[#071A3D]/40 hover:border-slate-300 dark:hover:border-slate-700'
+                      ? 'border-[#B45309] dark:border-[#F59E0B]/60 bg-white/95 dark:bg-[#141414]/75 shadow-md'
+                      : 'border-neutral-200 dark:border-neutral-800/90 bg-white/75 dark:bg-[#141414]/40 hover:border-neutral-300 dark:hover:border-neutral-700'
                   }`}
                 >
                   <h3>
@@ -158,21 +158,21 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenConsultation }) =>
                       className="flex w-full items-start justify-between gap-4 px-6 py-5 text-left cursor-pointer"
                     >
                       <div className="min-w-0">
-                        <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-                          <span className="font-mono font-semibold text-[#0284C7] dark:text-[#00D4FF] tabular-nums">
+                        <div className="flex items-center gap-2 text-xs text-neutral-500 dark:text-neutral-400">
+                          <span className="font-mono font-semibold text-[#B45309] dark:text-[#F59E0B] tabular-nums">
                             {faq.index}.
                           </span>
                           <span>{faq.category}</span>
                         </div>
-                        <div className="mt-1 font-display text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+                        <div className="mt-1 font-display text-base sm:text-lg font-bold text-neutral-900 dark:text-white">
                           {faq.question}
                         </div>
                       </div>
                       <span
                         className={`mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border transition-transform duration-150 ${
                           isOpen
-                            ? 'rotate-180 border-[#0284C7] dark:border-[#00D4FF] bg-[#00D4FF]/15 text-[#0284C7] dark:text-[#00D4FF]'
-                            : 'border-slate-200 dark:border-slate-700/80 text-slate-500 dark:text-slate-400'
+                            ? 'rotate-180 border-[#B45309] dark:border-[#F59E0B] bg-[#F59E0B]/15 text-[#B45309] dark:text-[#F59E0B]'
+                            : 'border-neutral-200 dark:border-neutral-700/80 text-neutral-500 dark:text-neutral-400'
                         }`}
                       >
                         <ChevronDown className="h-4 w-4" />
@@ -189,19 +189,19 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenConsultation }) =>
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
                         transition={{ duration: 0.16 }}
-                        className="px-6 pb-6 pt-1 border-t border-slate-100 dark:border-slate-800/70"
+                        className="px-6 pb-6 pt-1 border-t border-neutral-100 dark:border-neutral-800/70"
                       >
-                        <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                        <p className="text-sm leading-relaxed text-neutral-600 dark:text-neutral-300">
                           {faq.answer}
                         </p>
-                        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-100 dark:border-slate-800/60 text-xs">
-                          <span className="font-mono text-[#0284C7] dark:text-[#00FFFF]">
+                        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-neutral-100 dark:border-neutral-800/60 text-xs">
+                          <span className="font-mono text-[#B45309] dark:text-[#FBBF24]">
                             {faq.keyTakeaway}
                           </span>
                           <button
                             type="button"
                             onClick={() => onOpenConsultation(`FAQ Inquiry: ${faq.category}`)}
-                            className="inline-flex items-center gap-1 font-semibold text-slate-900 dark:text-[#00D4FF] hover:underline whitespace-nowrap shrink-0 cursor-pointer"
+                            className="inline-flex items-center gap-1 font-semibold text-neutral-900 dark:text-[#F59E0B] hover:underline whitespace-nowrap shrink-0 cursor-pointer"
                           >
                             <span>Ask an Architect</span>
                             <ArrowRight className="h-3.5 w-3.5" />
@@ -216,19 +216,19 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenConsultation }) =>
           </div>
 
           {/* Right Column: Direct Architectural Advisory Card */}
-          <div className="lg:col-span-4 rounded-2xl border border-slate-200 dark:border-[#00D4FF]/30 bg-white/85 dark:bg-[#071A3D]/70 backdrop-blur-md p-7 flex flex-col justify-between">
+          <div className="lg:col-span-4 rounded-2xl border border-neutral-200 dark:border-[#F59E0B]/30 bg-white/85 dark:bg-[#141414]/70 backdrop-blur-md p-7 flex flex-col justify-between">
             <div>
-              <div className="text-xs font-medium text-[#0284C7] dark:text-[#00D4FF]">
+              <div className="text-xs font-medium text-[#B45309] dark:text-[#F59E0B]">
                 Custom Technical Due Diligence
               </div>
-              <h3 className="mt-2 font-display text-2xl font-bold text-slate-900 dark:text-white">
+              <h3 className="mt-2 font-display text-2xl font-bold text-neutral-900 dark:text-white">
                 Need a Custom Security or Architecture Questionnaire?
               </h3>
-              <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+              <p className="mt-3 text-sm leading-relaxed text-neutral-600 dark:text-neutral-300">
                 Our principal engineers assist enterprise procurement and infosec teams with custom RFP responses, network topology diagrams, and compliance attestations.
               </p>
 
-              <div className="mt-6 space-y-2.5 border-t border-slate-200 dark:border-slate-800 pt-5 text-xs text-slate-600 dark:text-slate-300">
+              <div className="mt-6 space-y-2.5 border-t border-neutral-200 dark:border-neutral-800 pt-5 text-xs text-neutral-600 dark:text-neutral-300">
                 <div>· Custom SLA &amp; Disaster Recovery Runbooks</div>
                 <div>· Sovereign AI &amp; Hybrid Cloud Cost Modeling</div>
                 <div>· SOC 2 Type II &amp; ISO 27001 Security Briefings</div>
@@ -239,7 +239,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenConsultation }) =>
               <button
                 type="button"
                 onClick={() => onOpenConsultation('Enterprise Technical Due Diligence')}
-                className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-[#071A3D] dark:bg-[#00D4FF] px-5 py-3 text-xs font-semibold text-white dark:text-[#040D21] hover:bg-[#0B2559] dark:hover:bg-[#00FFFF] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-[#141414] dark:bg-[#F59E0B] px-5 py-3 text-xs font-semibold text-white dark:text-[#0A0A0A] hover:bg-[#262626] dark:hover:bg-[#FBBF24] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <span>Request Architecture Briefing</span>
                 <ArrowRight className="h-4 w-4" />
@@ -247,9 +247,9 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenConsultation }) =>
 
               <a
                 href={COMPANY_INFO.phoneHref}
-                className="w-full inline-flex items-center justify-center gap-2 rounded-lg border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-[#040D21]/70 px-4 py-2.5 text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-[#00D4FF] transition-colors whitespace-nowrap"
+                className="w-full inline-flex items-center justify-center gap-2 rounded-lg border border-neutral-200 dark:border-neutral-700/80 bg-neutral-50 dark:bg-[#0A0A0A]/70 px-4 py-2.5 text-xs font-medium text-neutral-700 dark:text-neutral-200 hover:border-[#F59E0B] transition-colors whitespace-nowrap"
               >
-                <PhoneCall className="h-3.5 w-3.5 text-[#0284C7] dark:text-[#00D4FF]" />
+                <PhoneCall className="h-3.5 w-3.5 text-[#B45309] dark:text-[#F59E0B]" />
                 <span>Direct Advisory: {COMPANY_INFO.phone}</span>
               </a>
             </div>

@@ -18,9 +18,6 @@ import {
   MapPin,
   Sun,
   Moon,
-  ChevronLeft,
-  ChevronRight,
-  Star,
   Cpu,
   Layers,
   Lock,
@@ -60,15 +57,14 @@ import {
   WHY_CHOOSE_STATS,
   TECH_STACK_DATA,
   INDUSTRIES_DATA,
-  TESTIMONIALS_DATA,
   ServiceItem,
   TechStackItem,
   IndustryItem,
 } from './data/companyData';
 
-const HERO_IMAGE_PATH = '/src/assets/images/hero_enterprise_architecture_1793901145038.jpg';
-const ABOUT_IMAGE_PATH = '/src/assets/images/about_innovation_lab_1793901146654.jpg';
-const CTA_IMAGE_PATH = '/src/assets/images/cta_digital_infrastructure_1793901146536.jpg';
+const HERO_IMAGE_PATH = '/src/assets/images/hero_enterprise_obsidian_1798297314906.jpg';
+const ABOUT_IMAGE_PATH = '/src/assets/images/about_innovation_obsidian_1798297315253.jpg';
+const CTA_IMAGE_PATH = '/src/assets/images/cta_infrastructure_obsidian_1798297314922.jpg';
 
 const VALID_PAGES: PageId[] = ['home', 'about', 'services', 'technology', 'industries', 'contact'];
 
@@ -97,7 +93,6 @@ export default function App() {
   const [techFilter, setTechFilter] = useState<string>('All');
   const [selectedTech, setSelectedTech] = useState<TechStackItem>(TECH_STACK_DATA[0]);
   const [selectedIndustry, setSelectedIndustry] = useState<IndustryItem>(INDUSTRIES_DATA[0]);
-  const [testimonialIndex, setTestimonialIndex] = useState<number>(0);
   const [aboutTab, setAboutTab] = useState<'mission' | 'vision' | 'governance'>('mission');
   const [mapRegion, setMapRegion] = useState<'hq' | 'regional' | 'soc'>('hq');
 
@@ -178,14 +173,6 @@ export default function App() {
       ? TECH_STACK_DATA
       : TECH_STACK_DATA.filter((item) => item.domain === techFilter);
 
-  const handlePrevTestimonial = () => {
-    setTestimonialIndex((prev) => (prev === 0 ? TESTIMONIALS_DATA.length - 1 : prev - 1));
-  };
-
-  const handleNextTestimonial = () => {
-    setTestimonialIndex((prev) => (prev === TESTIMONIALS_DATA.length - 1 ? 0 : prev + 1));
-  };
-
   const handleContactSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (
@@ -209,15 +196,15 @@ export default function App() {
   const getServiceIcon = (category: string) => {
     switch (category) {
       case 'ai':
-        return <BrainCircuit className="h-5 w-5 text-[#0284C7] dark:text-[#00D4FF]" />;
+        return <BrainCircuit className="h-5 w-5 text-[#B45309] dark:text-[#F59E0B]" />;
       case 'cloud':
-        return <Cloud className="h-5 w-5 text-[#0284C7] dark:text-[#00D4FF]" />;
+        return <Cloud className="h-5 w-5 text-[#B45309] dark:text-[#F59E0B]" />;
       case 'security':
-        return <ShieldCheck className="h-5 w-5 text-[#0284C7] dark:text-[#00D4FF]" />;
+        return <ShieldCheck className="h-5 w-5 text-[#B45309] dark:text-[#F59E0B]" />;
       case 'infra':
-        return <Server className="h-5 w-5 text-[#0284C7] dark:text-[#00D4FF]" />;
+        return <Server className="h-5 w-5 text-[#B45309] dark:text-[#F59E0B]" />;
       default:
-        return <Code2 className="h-5 w-5 text-[#0284C7] dark:text-[#00D4FF]" />;
+        return <Code2 className="h-5 w-5 text-[#B45309] dark:text-[#F59E0B]" />;
     }
   };
 
@@ -242,8 +229,6 @@ export default function App() {
     }
   };
 
-  const currentTestimonial = TESTIMONIALS_DATA[testimonialIndex];
-
   const navTabs: { id: PageId; label: string }[] = [
     { id: 'home', label: t.nav.home },
     { id: 'about', label: t.nav.about },
@@ -254,7 +239,7 @@ export default function App() {
   ];
 
   const renderCtaBanner = () => (
-    <section className="relative overflow-hidden py-20 lg:py-24 border-t border-b border-slate-200/80 dark:border-slate-800/80 bg-[#040D21] text-white">
+    <section className="relative overflow-hidden py-20 lg:py-24 border-t border-b border-neutral-200/80 dark:border-neutral-800/80 bg-[#0A0A0A] text-white">
       {!ctaImgError && (
         <img
           src={CTA_IMAGE_PATH}
@@ -265,35 +250,35 @@ export default function App() {
         />
       )}
       <div
-        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#040D21]/95 via-[#071A3D]/85 to-[#040D21]/95"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0A0A0A]/95 via-[#141414]/85 to-[#0A0A0A]/95"
         aria-hidden="true"
       />
 
       <div className="relative mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 text-center">
-        <div className="text-xs font-medium text-[#00D4FF]">{t.cta.kicker}</div>
+        <div className="text-xs font-medium text-[#F59E0B]">{t.cta.kicker}</div>
         <h2
           className="mt-3 font-display text-3xl sm:text-5xl font-bold tracking-tight text-white"
           style={{ textWrap: 'balance' }}
         >
           {t.cta.headline}
         </h2>
-        <p className="mx-auto mt-4 max-w-2xl text-base sm:text-lg text-slate-300">
+        <p className="mx-auto mt-4 max-w-2xl text-base sm:text-lg text-neutral-300">
           {t.cta.subtitle}
         </p>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
           <button
             type="button"
             onClick={() => openConsultation()}
-            className="inline-flex items-center justify-center gap-2.5 rounded-lg bg-[#00D4FF] px-7 py-4 text-sm font-semibold text-[#040D21] shadow-lg shadow-[#00D4FF]/25 hover:bg-[#00FFFF] transition-all cursor-pointer whitespace-nowrap"
+            className="inline-flex items-center justify-center gap-2.5 rounded-lg bg-[#F59E0B] px-7 py-4 text-sm font-semibold text-[#0A0A0A] shadow-lg shadow-[#F59E0B]/25 hover:bg-[#FBBF24] transition-all cursor-pointer whitespace-nowrap"
           >
             <span>{t.cta.button}</span>
             <ArrowRight className="h-4 w-4" />
           </button>
           <a
             href={COMPANY_INFO.phoneHref}
-            className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/20 bg-white/5 backdrop-blur-md px-6 py-4 text-sm font-semibold text-white hover:border-[#00D4FF] transition-colors whitespace-nowrap"
+            className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/20 bg-white/5 backdrop-blur-md px-6 py-4 text-sm font-semibold text-white hover:border-[#F59E0B] transition-colors whitespace-nowrap"
           >
-            <Phone className="h-4 w-4 text-[#00D4FF]" />
+            <Phone className="h-4 w-4 text-[#F59E0B]" />
             <span>
               {t.cta.callPrefix} {COMPANY_INFO.phone}
             </span>
@@ -304,48 +289,48 @@ export default function App() {
   );
 
   const renderWhyChooseSection = () => (
-    <section className="py-20 lg:py-24 border-t border-slate-200/80 dark:border-slate-800/80 bg-slate-100/70 dark:bg-[#071A3D]/30">
+    <section className="py-20 lg:py-24 border-t border-neutral-200/80 dark:border-neutral-800/80 bg-neutral-100/70 dark:bg-[#141414]/30">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl">
-          <div className="text-xs font-medium text-[#0284C7] dark:text-[#00D4FF]">
+          <div className="text-xs font-medium text-[#B45309] dark:text-[#F59E0B]">
             {t.whyUs.kicker}
           </div>
-          <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
+          <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-neutral-900 dark:text-white">
             {t.whyUs.title}
           </h2>
-          <p className="mt-3 text-base text-slate-600 dark:text-slate-300">{t.whyUs.subtitle}</p>
+          <p className="mt-3 text-base text-neutral-600 dark:text-neutral-300">{t.whyUs.subtitle}</p>
         </div>
 
         <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {WHY_CHOOSE_STATS.map((stat, idx) => {
             const icons = [
-              <Award key="award" className="h-5 w-5 text-[#0284C7] dark:text-[#00D4FF]" />,
-              <CheckCircle2 key="check" className="h-5 w-5 text-[#0284C7] dark:text-[#00D4FF]" />,
-              <Clock key="clock" className="h-5 w-5 text-[#0284C7] dark:text-[#00D4FF]" />,
-              <Cpu key="cpu" className="h-5 w-5 text-[#0284C7] dark:text-[#00D4FF]" />,
+              <Award key="award" className="h-5 w-5 text-[#B45309] dark:text-[#F59E0B]" />,
+              <CheckCircle2 key="check" className="h-5 w-5 text-[#B45309] dark:text-[#F59E0B]" />,
+              <Clock key="clock" className="h-5 w-5 text-[#B45309] dark:text-[#F59E0B]" />,
+              <Cpu key="cpu" className="h-5 w-5 text-[#B45309] dark:text-[#F59E0B]" />,
             ];
             return (
               <div
                 key={stat.id}
-                className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#071A3D]/60 p-7 flex flex-col justify-between"
+                className="rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#141414]/60 p-7 flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-xs text-slate-400">0{idx + 1}</span>
+                    <span className="font-mono text-xs text-neutral-400">0{idx + 1}</span>
                     {icons[idx]}
                   </div>
-                  <div className="mt-5 text-4xl sm:text-5xl text-slate-900 dark:text-white">
+                  <div className="mt-5 text-4xl sm:text-5xl text-neutral-900 dark:text-white">
                     <AnimatedCounter
                       target={stat.numericValue}
                       suffix={stat.suffix}
                       displayOverride={stat.displayOverride}
                     />
                   </div>
-                  <h3 className="mt-2 font-display text-lg font-bold text-[#0284C7] dark:text-[#00D4FF]">
+                  <h3 className="mt-2 font-display text-lg font-bold text-[#B45309] dark:text-[#F59E0B]">
                     {t.whyUs.statsLabels[idx] || stat.label}
                   </h3>
                 </div>
-                <p className="mt-3 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                <p className="mt-3 text-xs leading-relaxed text-neutral-600 dark:text-neutral-300">
                   {stat.context}
                 </p>
               </div>
@@ -356,133 +341,24 @@ export default function App() {
     </section>
   );
 
-  const renderTestimonialsSection = () => (
-    <section className="py-20 lg:py-24 border-t border-slate-200/80 dark:border-slate-800/80">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
-          <div>
-            <div className="text-xs font-medium text-[#0284C7] dark:text-[#00D4FF]">
-              {t.testimonials.kicker}
-            </div>
-            <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
-              {t.testimonials.title}
-            </h2>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={handlePrevTestimonial}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#071A3D] text-slate-700 dark:text-slate-200 hover:border-[#00D4FF] transition-colors cursor-pointer"
-              aria-label="Previous testimonial"
-            >
-              <ChevronLeft className="h-5 w-5" />
-            </button>
-            <button
-              type="button"
-              onClick={handleNextTestimonial}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#071A3D] text-slate-700 dark:text-slate-200 hover:border-[#00D4FF] transition-colors cursor-pointer"
-              aria-label="Next testimonial"
-            >
-              <ChevronRight className="h-5 w-5" />
-            </button>
-          </div>
-        </div>
-
-        <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-          <motion.div
-            key={currentTestimonial.id}
-            initial={{ opacity: 0, x: 12 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.22 }}
-            className="lg:col-span-8 rounded-2xl border border-slate-200 dark:border-[#00D4FF]/30 bg-white/80 dark:bg-[#071A3D]/65 backdrop-blur-md p-8 sm:p-10 flex flex-col justify-between shadow-lg"
-          >
-            <div>
-              <div className="flex flex-wrap items-center justify-between gap-4">
-                <div className="flex items-center gap-1 text-amber-400" aria-label="5 out of 5 stars">
-                  {Array.from({ length: currentTestimonial.rating }).map((_, i) => (
-                    <Star key={i} className="h-4 w-4 fill-amber-400 text-amber-400" />
-                  ))}
-                  <span className="ml-2 font-mono text-xs text-slate-600 dark:text-slate-300 tabular-nums">
-                    {t.testimonials.verifiedReview}
-                  </span>
-                </div>
-                <span className="text-xs font-medium text-[#0284C7] dark:text-[#00D4FF]">
-                  {currentTestimonial.industry}
-                </span>
-              </div>
-
-              <blockquote className="mt-6 font-display text-xl sm:text-2xl font-medium leading-relaxed text-slate-900 dark:text-white">
-                “{currentTestimonial.quote}”
-              </blockquote>
-            </div>
-
-            <div className="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-4">
-              <div>
-                <div className="font-display text-base font-bold text-slate-900 dark:text-white">
-                  {currentTestimonial.author}
-                </div>
-                <div className="text-xs text-slate-600 dark:text-slate-400">
-                  {currentTestimonial.role} · {currentTestimonial.organization}
-                </div>
-              </div>
-              <div className="font-mono text-xs font-semibold text-[#0284C7] dark:text-[#00FFFF]">
-                {currentTestimonial.verifiedImpact}
-              </div>
-            </div>
-          </motion.div>
-
-          <div className="lg:col-span-4 flex flex-col justify-between gap-4">
-            {TESTIMONIALS_DATA.map((item, index) => {
-              const isCurrent = index === testimonialIndex;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => setTestimonialIndex(index)}
-                  className={`w-full text-left rounded-xl border p-5 transition-all cursor-pointer ${
-                    isCurrent
-                      ? 'border-[#0284C7] dark:border-[#00D4FF] bg-[#0284C7]/5 dark:bg-[#071A3D]'
-                      : 'border-slate-200 dark:border-slate-800/80 bg-white dark:bg-[#040D21]/60 hover:border-slate-300 dark:hover:border-slate-700'
-                  }`}
-                >
-                  <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
-                    <span>{item.organization}</span>
-                    <span className="font-mono tabular-nums">0{index + 1}</span>
-                  </div>
-                  <div className="mt-1 font-display text-sm font-bold text-slate-900 dark:text-white">
-                    {item.author}
-                  </div>
-                  <div className="mt-1 text-xs text-[#0284C7] dark:text-[#00D4FF]">
-                    {item.verifiedImpact}
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-
   const renderSubpageBanner = (kicker: string, title: string, subtitle: string) => (
     <div
       id="page-hero-boundary"
-      className="relative overflow-hidden border-b border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-[#071A3D]/45 py-10 lg:py-14"
+      className="relative overflow-hidden border-b border-neutral-200/80 dark:border-neutral-800/80 bg-white dark:bg-[#141414]/45 py-10 lg:py-14"
     >
       <div
-        className="pointer-events-none absolute -top-24 right-1/4 h-72 w-72 rounded-full bg-[#00D4FF]/10 blur-3xl"
+        className="pointer-events-none absolute -top-24 right-1/4 h-72 w-72 rounded-full bg-[#F59E0B]/10 blur-3xl"
         aria-hidden="true"
       />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="text-xs font-medium text-[#0284C7] dark:text-[#00D4FF]">{kicker}</div>
+        <div className="text-xs font-medium text-[#B45309] dark:text-[#F59E0B]">{kicker}</div>
         <h1
-          className="mt-2 font-display text-3xl sm:text-5xl font-bold tracking-tight text-slate-900 dark:text-white"
+          className="mt-2 font-display text-3xl sm:text-5xl font-bold tracking-tight text-neutral-900 dark:text-white"
           style={{ textWrap: 'balance' }}
         >
           {title}
         </h1>
-        <p className="mt-3 max-w-2xl text-base sm:text-lg text-slate-600 dark:text-slate-300">
+        <p className="mt-3 max-w-2xl text-base sm:text-lg text-neutral-600 dark:text-neutral-300">
           {subtitle}
         </p>
       </div>
@@ -537,22 +413,22 @@ export default function App() {
   const breadcrumbDetails = getActiveBreadcrumbDetails();
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900 dark:bg-[#040D21] dark:text-slate-100 transition-colors duration-200">
+    <div className="min-h-screen flex flex-col bg-neutral-50 text-neutral-900 dark:bg-[#0A0A0A] dark:text-neutral-100 transition-colors duration-200">
       {/* Sticky Top Navigation Bar */}
-      <header className="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/85 dark:bg-[#040D21]/85 backdrop-blur-md">
+      <header className="sticky top-0 z-40 border-b border-neutral-200/80 dark:border-neutral-800/80 bg-white/85 dark:bg-[#0A0A0A]/85 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 lg:px-8 py-3.5">
           {/* Zone 1: Single Brand Element */}
           <button
             type="button"
             onClick={() => navigateToPage('home')}
-            className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00D4FF] rounded-md whitespace-nowrap shrink-0 cursor-pointer text-left"
+            className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F59E0B] rounded-md whitespace-nowrap shrink-0 cursor-pointer text-left"
           >
             <BrandLogo compact />
           </button>
 
           {/* Zone 2: Separate Page Navigation Tabs */}
           <nav
-            className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300"
+            className="hidden md:flex items-center gap-6 text-sm font-medium text-neutral-600 dark:text-neutral-300"
             aria-label="Primary Page Navigation"
           >
             {navTabs.map((tab) => {
@@ -565,8 +441,8 @@ export default function App() {
                   aria-current={isActive ? 'page' : undefined}
                   className={`py-1 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     isActive
-                      ? 'text-[#0284C7] dark:text-[#00D4FF] font-semibold underline underline-offset-8 decoration-2'
-                      : 'hover:text-[#0284C7] dark:hover:text-[#00D4FF]'
+                      ? 'text-[#B45309] dark:text-[#F59E0B] font-semibold underline underline-offset-8 decoration-2'
+                      : 'hover:text-[#B45309] dark:hover:text-[#F59E0B]'
                   }`}
                 >
                   {tab.label}
@@ -602,14 +478,14 @@ export default function App() {
             <button
               type="button"
               onClick={() => openConsultation()}
-              className="hidden sm:inline-flex items-center justify-center rounded-lg bg-[#071A3D] dark:bg-[#00D4FF] px-4 py-2 text-xs font-semibold text-white dark:text-[#040D21] hover:bg-[#0B2559] dark:hover:bg-[#00FFFF] transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-sm"
+              className="hidden sm:inline-flex items-center justify-center rounded-lg bg-[#141414] dark:bg-[#F59E0B] px-4 py-2 text-xs font-semibold text-white dark:text-[#0A0A0A] hover:bg-[#262626] dark:hover:bg-[#FBBF24] transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-sm"
             >
               {t.nav.getConsultation}
             </button>
             <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
-              className="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200"
+              className="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-lg border border-neutral-200 dark:border-neutral-800 text-neutral-700 dark:text-neutral-200"
               aria-label="Toggle navigation menu"
             >
               {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -619,8 +495,8 @@ export default function App() {
 
         {/* Mobile Drawer */}
         {mobileMenuOpen && (
-          <div className="md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#071A3D] px-4 pt-3 pb-5 space-y-3">
-            <div className="flex flex-col space-y-1.5 text-sm font-medium text-slate-700 dark:text-slate-200">
+          <div className="md:hidden border-t border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#141414] px-4 pt-3 pb-5 space-y-3">
+            <div className="flex flex-col space-y-1.5 text-sm font-medium text-neutral-700 dark:text-neutral-200">
               {navTabs.map((tab) => (
                 <button
                   key={tab.id}
@@ -628,8 +504,8 @@ export default function App() {
                   onClick={() => navigateToPage(tab.id)}
                   className={`py-2 px-3 rounded-lg text-left transition-colors ${
                     activePage === tab.id
-                      ? 'bg-[#00D4FF]/15 text-[#0284C7] dark:text-[#00D4FF] font-semibold'
-                      : 'hover:text-[#00D4FF]'
+                      ? 'bg-[#F59E0B]/15 text-[#B45309] dark:text-[#F59E0B] font-semibold'
+                      : 'hover:text-[#F59E0B]'
                   }`}
                 >
                   {tab.label}
@@ -643,16 +519,16 @@ export default function App() {
                   setMobileMenuOpen(false);
                   openConsultation();
                 }}
-                className="flex-1 rounded-lg bg-[#00D4FF] py-2.5 text-center text-xs font-semibold text-[#040D21]"
+                className="flex-1 rounded-lg bg-[#F59E0B] py-2.5 text-center text-xs font-semibold text-[#0A0A0A]"
               >
                 {t.nav.getConsultation}
               </button>
               <button
                 type="button"
                 onClick={() => setIsDark((prev) => !prev)}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-700 px-3 py-2.5 text-xs font-medium text-slate-700 dark:text-slate-200"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-neutral-200 dark:border-neutral-700 px-3 py-2.5 text-xs font-medium text-neutral-700 dark:text-neutral-200"
               >
-                {isDark ? <Sun className="h-4 w-4 text-[#00D4FF]" /> : <Moon className="h-4 w-4" />}
+                {isDark ? <Sun className="h-4 w-4 text-[#F59E0B]" /> : <Moon className="h-4 w-4" />}
                 <span>{isDark ? t.hero.lightMode : t.hero.darkMode}</span>
               </button>
             </div>
@@ -691,23 +567,23 @@ export default function App() {
               {/* Hero Section */}
               <section
                 id="page-hero-boundary"
-                className="relative overflow-hidden border-b border-slate-200/80 dark:border-slate-800/80 pt-8 pb-20 lg:pt-12 lg:pb-28"
+                className="relative overflow-hidden border-b border-neutral-200/80 dark:border-neutral-800/80 pt-8 pb-20 lg:pt-12 lg:pb-28"
               >
                 <ParticleField isDark={isDark} />
                 <div
-                  className="pointer-events-none absolute -top-40 left-1/4 h-96 w-96 rounded-full bg-[#00D4FF]/10 dark:bg-[#00D4FF]/15 blur-3xl"
+                  className="pointer-events-none absolute -top-40 left-1/4 h-96 w-96 rounded-full bg-[#F59E0B]/10 dark:bg-[#F59E0B]/15 blur-3xl"
                   aria-hidden="true"
                 />
                 <div
-                  className="pointer-events-none absolute bottom-0 right-10 h-80 w-80 rounded-full bg-[#00FFFF]/10 dark:bg-[#00FFFF]/10 blur-3xl"
+                  className="pointer-events-none absolute bottom-0 right-10 h-80 w-80 rounded-full bg-[#FBBF24]/10 dark:bg-[#FBBF24]/10 blur-3xl"
                   aria-hidden="true"
                 />
 
                 <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                   {/* Hero Workspace Utility Bar */}
-                  <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-slate-200/70 dark:border-slate-800/80 pb-4 text-xs text-slate-600 dark:text-slate-400">
+                  <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-neutral-200/70 dark:border-neutral-800/80 pb-4 text-xs text-neutral-600 dark:text-neutral-400">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-semibold text-[#0284C7] dark:text-[#00D4FF]">
+                      <span className="font-semibold text-[#B45309] dark:text-[#F59E0B]">
                         {t.hero.tagline}
                       </span>
                       <span aria-hidden="true">·</span>
@@ -725,25 +601,25 @@ export default function App() {
                     <div className="flex items-center gap-4">
                       <a
                         href={COMPANY_INFO.phoneHref}
-                        className="hidden sm:inline-flex items-center gap-1.5 font-mono text-xs text-slate-700 dark:text-slate-300 hover:text-[#0284C7] dark:hover:text-[#00D4FF] transition-colors whitespace-nowrap"
+                        className="hidden sm:inline-flex items-center gap-1.5 font-mono text-xs text-neutral-700 dark:text-neutral-300 hover:text-[#B45309] dark:hover:text-[#F59E0B] transition-colors whitespace-nowrap"
                       >
-                        <Phone className="h-3.5 w-3.5 text-[#0284C7] dark:text-[#00D4FF]" />
+                        <Phone className="h-3.5 w-3.5 text-[#B45309] dark:text-[#F59E0B]" />
                         <span>{COMPANY_INFO.phone}</span>
                       </a>
                       <button
                         type="button"
                         onClick={() => setIsDark((prev) => !prev)}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-[#071A3D]/80 px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-[#00D4FF]/60 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-neutral-200 dark:border-neutral-800 bg-white/80 dark:bg-[#141414]/80 px-3 py-1.5 text-xs font-medium text-neutral-700 dark:text-neutral-200 hover:border-[#F59E0B]/60 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                         aria-label="Toggle Dark or Light Mode"
                       >
                         {isDark ? (
                           <>
-                            <Sun className="h-3.5 w-3.5 text-[#00D4FF]" />
+                            <Sun className="h-3.5 w-3.5 text-[#F59E0B]" />
                             <span>{t.hero.lightMode}</span>
                           </>
                         ) : (
                           <>
-                            <Moon className="h-3.5 w-3.5 text-[#071A3D]" />
+                            <Moon className="h-3.5 w-3.5 text-[#141414]" />
                             <span>{t.hero.darkMode}</span>
                           </>
                         )}
@@ -754,24 +630,24 @@ export default function App() {
                   {/* 2-Column Hero Split */}
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-stretch">
                     <div className="lg:col-span-6 flex flex-col justify-center">
-                      <div className="text-xs font-medium text-slate-500 dark:text-slate-400 mb-3">
+                      <div className="text-xs font-medium text-neutral-500 dark:text-neutral-400 mb-3">
                         {t.hero.partnerKicker}
                       </div>
 
                       <h1
-                        className="font-display font-bold tracking-tight text-slate-900 dark:text-white leading-[1.08]"
+                        className="font-display font-bold tracking-tight text-neutral-900 dark:text-white leading-[1.08]"
                         style={{
                           fontSize: 'clamp(2.25rem, 4vw, 3.75rem)',
                           textWrap: 'balance',
                         }}
                       >
                         {t.hero.headlinePrefix}{' '}
-                        <span className="bg-gradient-to-r from-[#0284C7] via-[#00D4FF] to-[#00FFFF] bg-clip-text text-transparent">
+                        <span className="bg-gradient-to-r from-[#B45309] via-[#F59E0B] to-[#FBBF24] bg-clip-text text-transparent">
                           {t.hero.headlineHighlight}
                         </span>
                       </h1>
 
-                      <p className="mt-6 text-base sm:text-lg leading-relaxed text-slate-600 dark:text-slate-300 max-w-xl">
+                      <p className="mt-6 text-base sm:text-lg leading-relaxed text-neutral-600 dark:text-neutral-300 max-w-xl">
                         {t.hero.subheadline}
                       </p>
 
@@ -779,7 +655,7 @@ export default function App() {
                         <button
                           type="button"
                           onClick={() => openConsultation()}
-                          className="inline-flex items-center justify-center gap-2.5 rounded-lg bg-[#00D4FF] px-6 py-3.5 text-sm font-semibold text-[#040D21] shadow-lg shadow-[#00D4FF]/20 hover:bg-[#00FFFF] transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer"
+                          className="inline-flex items-center justify-center gap-2.5 rounded-lg bg-[#F59E0B] px-6 py-3.5 text-sm font-semibold text-[#0A0A0A] shadow-lg shadow-[#F59E0B]/20 hover:bg-[#FBBF24] transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer"
                         >
                           <span>{t.hero.ctaPrimary}</span>
                           <ArrowRight className="h-4 w-4" />
@@ -788,34 +664,34 @@ export default function App() {
                         <button
                           type="button"
                           onClick={() => navigateToPage('services')}
-                          className="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white/70 dark:bg-[#071A3D]/60 px-6 py-3.5 text-sm font-semibold text-slate-800 dark:text-slate-100 hover:border-[#00D4FF] dark:hover:border-[#00D4FF] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                          className="inline-flex items-center justify-center gap-2 rounded-lg border border-neutral-300 dark:border-neutral-700 bg-white/70 dark:bg-[#141414]/60 px-6 py-3.5 text-sm font-semibold text-neutral-800 dark:text-neutral-100 hover:border-[#F59E0B] dark:hover:border-[#F59E0B] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                         >
                           <span>{t.hero.ctaSecondary}</span>
                         </button>
                       </div>
 
-                      <div className="mt-10 pt-8 border-t border-slate-200/80 dark:border-slate-800/80 grid grid-cols-3 gap-6">
+                      <div className="mt-10 pt-8 border-t border-neutral-200/80 dark:border-neutral-800/80 grid grid-cols-3 gap-6">
                         <div>
-                          <div className="font-display text-2xl font-bold tabular-nums text-slate-900 dark:text-white">
+                          <div className="font-display text-2xl font-bold tabular-nums text-neutral-900 dark:text-white">
                             99.99%
                           </div>
-                          <div className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                          <div className="mt-0.5 text-xs text-neutral-500 dark:text-neutral-400">
                             {t.hero.statUptime}
                           </div>
                         </div>
                         <div>
-                          <div className="font-display text-2xl font-bold tabular-nums text-slate-900 dark:text-white">
+                          <div className="font-display text-2xl font-bold tabular-nums text-neutral-900 dark:text-white">
                             ISO 27001
                           </div>
-                          <div className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                          <div className="mt-0.5 text-xs text-neutral-500 dark:text-neutral-400">
                             {t.hero.statSecurity}
                           </div>
                         </div>
                         <div>
-                          <div className="font-display text-2xl font-bold tabular-nums text-[#0284C7] dark:text-[#00D4FF]">
+                          <div className="font-display text-2xl font-bold tabular-nums text-[#B45309] dark:text-[#F59E0B]">
                             24/7
                           </div>
-                          <div className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                          <div className="mt-0.5 text-xs text-neutral-500 dark:text-neutral-400">
                             {t.hero.statNoc}
                           </div>
                         </div>
@@ -823,7 +699,7 @@ export default function App() {
                     </div>
 
                     <div className="lg:col-span-6 relative flex items-center">
-                      <div className="relative w-full h-full min-h-[380px] sm:min-h-[440px] rounded-2xl border border-slate-200 dark:border-[#00D4FF]/25 bg-slate-900 overflow-hidden shadow-2xl">
+                      <div className="relative w-full h-full min-h-[380px] sm:min-h-[440px] rounded-2xl border border-neutral-200 dark:border-[#F59E0B]/25 bg-neutral-900 overflow-hidden shadow-2xl">
                         {!heroImgError ? (
                           <img
                             src={HERO_IMAGE_PATH}
@@ -833,8 +709,8 @@ export default function App() {
                             className="h-full w-full object-cover object-center"
                           />
                         ) : (
-                          <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#040D21] via-[#071A3D] to-[#09285E] p-8 text-center">
-                            <BrainCircuit className="h-16 w-16 text-[#00D4FF] mb-4" />
+                          <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#0A0A0A] via-[#141414] to-[#1F1F1F] p-8 text-center">
+                            <BrainCircuit className="h-16 w-16 text-[#F59E0B] mb-4" />
                             <div className="font-display text-xl font-bold text-white">
                               ASMA Autonomous Enterprise Fabric
                             </div>
@@ -842,20 +718,20 @@ export default function App() {
                         )}
 
                         <div
-                          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#040D21]/90 via-[#040D21]/25 to-transparent"
+                          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0A0A0A]/90 via-[#0A0A0A]/25 to-transparent"
                           aria-hidden="true"
                         />
 
                         <motion.div
                           animate={{ y: [0, -6, 0] }}
                           transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
-                          className="absolute top-4 left-4 sm:top-6 sm:left-6 rounded-xl border border-white/15 bg-[#040D21]/80 backdrop-blur-md px-3.5 py-2.5 text-white shadow-lg"
+                          className="absolute top-4 left-4 sm:top-6 sm:left-6 rounded-xl border border-white/15 bg-[#0A0A0A]/80 backdrop-blur-md px-3.5 py-2.5 text-white shadow-lg"
                         >
                           <div className="flex items-center gap-2.5">
-                            <Cpu className="h-4 w-4 text-[#00FFFF] shrink-0" />
+                            <Cpu className="h-4 w-4 text-[#FBBF24] shrink-0" />
                             <div>
                               <div className="text-xs font-semibold">Enterprise AI Engine</div>
-                              <div className="font-mono text-[11px] text-slate-300 tabular-nums">
+                              <div className="font-mono text-[11px] text-neutral-300 tabular-nums">
                                 Predictive &amp; RAG Pipelines
                               </div>
                             </div>
@@ -865,13 +741,13 @@ export default function App() {
                         <motion.div
                           animate={{ y: [0, 6, 0] }}
                           transition={{ duration: 5.2, repeat: Infinity, ease: 'easeInOut' }}
-                          className="absolute top-4 right-4 sm:top-6 sm:right-6 rounded-xl border border-white/15 bg-[#040D21]/80 backdrop-blur-md px-3.5 py-2.5 text-white shadow-lg"
+                          className="absolute top-4 right-4 sm:top-6 sm:right-6 rounded-xl border border-white/15 bg-[#0A0A0A]/80 backdrop-blur-md px-3.5 py-2.5 text-white shadow-lg"
                         >
                           <div className="flex items-center gap-2.5">
-                            <Layers className="h-4 w-4 text-[#00D4FF] shrink-0" />
+                            <Layers className="h-4 w-4 text-[#F59E0B] shrink-0" />
                             <div>
                               <div className="text-xs font-semibold">Multi-Cloud &amp; K8s</div>
-                              <div className="font-mono text-[11px] text-slate-300 tabular-nums">
+                              <div className="font-mono text-[11px] text-neutral-300 tabular-nums">
                                 AWS · Azure · GitOps
                               </div>
                             </div>
@@ -879,25 +755,25 @@ export default function App() {
                         </motion.div>
 
                         <div className="absolute bottom-4 inset-x-4 sm:bottom-6 sm:inset-x-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
-                          <div className="rounded-xl border border-white/15 bg-[#040D21]/85 backdrop-blur-md px-4 py-3 text-white">
+                          <div className="rounded-xl border border-white/15 bg-[#0A0A0A]/85 backdrop-blur-md px-4 py-3 text-white">
                             <div className="flex items-center gap-2.5">
-                              <Lock className="h-4 w-4 text-[#00FFFF] shrink-0" />
+                              <Lock className="h-4 w-4 text-[#FBBF24] shrink-0" />
                               <div>
                                 <div className="text-xs font-semibold">Zero-Trust Cybersecurity</div>
-                                <div className="text-[11px] text-slate-300">
+                                <div className="text-[11px] text-neutral-300">
                                   24/7 Threat Monitoring &amp; SOC
                                 </div>
                               </div>
                             </div>
                           </div>
-                          <div className="rounded-xl border border-white/15 bg-[#040D21]/85 backdrop-blur-md px-4 py-3 text-white">
+                          <div className="rounded-xl border border-white/15 bg-[#0A0A0A]/85 backdrop-blur-md px-4 py-3 text-white">
                             <div className="flex items-center gap-2.5">
-                              <Terminal className="h-4 w-4 text-[#00D4FF] shrink-0" />
+                              <Terminal className="h-4 w-4 text-[#F59E0B] shrink-0" />
                               <div>
                                 <div className="text-xs font-semibold">
                                   Custom Software Engineering
                                 </div>
-                                <div className="text-[11px] text-slate-300">
+                                <div className="text-[11px] text-neutral-300">
                                   Cloud-Native Web, Mobile &amp; ERP
                                 </div>
                               </div>
@@ -915,17 +791,17 @@ export default function App() {
                 <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                   <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
                     <div>
-                      <div className="text-xs font-medium text-[#0284C7] dark:text-[#00D4FF]">
+                      <div className="text-xs font-medium text-[#B45309] dark:text-[#F59E0B]">
                         {t.services.kicker}
                       </div>
-                      <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
+                      <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-neutral-900 dark:text-white">
                         {t.services.title}
                       </h2>
                     </div>
                     <button
                       type="button"
                       onClick={() => navigateToPage('services')}
-                      className="inline-flex items-center gap-2 text-xs font-semibold text-[#0284C7] dark:text-[#00D4FF] hover:underline whitespace-nowrap cursor-pointer"
+                      className="inline-flex items-center gap-2 text-xs font-semibold text-[#B45309] dark:text-[#F59E0B] hover:underline whitespace-nowrap cursor-pointer"
                     >
                       <span>View Full Services &amp; Blueprints Page</span>
                       <ArrowRight className="h-4 w-4" />
@@ -936,19 +812,19 @@ export default function App() {
                     {SERVICES_DATA.map((service) => (
                       <div
                         key={service.id}
-                        className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#071A3D]/55 p-6 flex flex-col justify-between hover:border-[#00D4FF]/60 transition-colors"
+                        className="rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#141414]/55 p-6 flex flex-col justify-between hover:border-[#F59E0B]/60 transition-colors"
                       >
                         <div>
                           <div className="flex items-center justify-between">
-                            <span className="font-mono text-xs text-[#0284C7] dark:text-[#00D4FF]">
+                            <span className="font-mono text-xs text-[#B45309] dark:text-[#F59E0B]">
                               {service.index}
                             </span>
                             {getServiceIcon(service.category)}
                           </div>
-                          <h3 className="mt-4 font-display text-lg font-bold text-slate-900 dark:text-white">
+                          <h3 className="mt-4 font-display text-lg font-bold text-neutral-900 dark:text-white">
                             {service.shortTitle}
                           </h3>
-                          <ul className="mt-3 space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
+                          <ul className="mt-3 space-y-1.5 text-xs text-neutral-600 dark:text-neutral-300">
                             {service.capabilities.map((cap) => (
                               <li key={cap}>· {cap}</li>
                             ))}
@@ -957,7 +833,7 @@ export default function App() {
                         <button
                           type="button"
                           onClick={() => navigateToPage('services')}
-                          className="mt-6 pt-3 border-t border-slate-100 dark:border-slate-800 inline-flex items-center justify-between text-xs font-semibold text-[#0284C7] dark:text-[#00D4FF] cursor-pointer"
+                          className="mt-6 pt-3 border-t border-neutral-100 dark:border-neutral-800 inline-flex items-center justify-between text-xs font-semibold text-[#B45309] dark:text-[#F59E0B] cursor-pointer"
                         >
                           <span>Explore Practice</span>
                           <ArrowRight className="h-3.5 w-3.5" />
@@ -970,9 +846,6 @@ export default function App() {
 
               {/* Why Choose Us Counters */}
               {renderWhyChooseSection()}
-
-              {/* Executive Testimonials */}
-              {renderTestimonialsSection()}
 
               {/* Call To Action */}
               {renderCtaBanner()}
@@ -995,17 +868,17 @@ export default function App() {
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch">
                     <div className="lg:col-span-6 flex flex-col justify-between">
                       <div>
-                        <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+                        <h2 className="font-display text-2xl sm:text-3xl font-bold text-neutral-900 dark:text-white">
                           Strategic Mandate &amp; Corporate Identity
                         </h2>
-                        <p className="mt-4 text-sm sm:text-base leading-relaxed text-slate-600 dark:text-slate-300">
+                        <p className="mt-4 text-sm sm:text-base leading-relaxed text-neutral-600 dark:text-neutral-300">
                           {t.about.content}
                         </p>
 
                         {/* Interactive Segmented Control */}
                         <div className="mt-8">
                           <div
-                            className="inline-flex flex-wrap items-center gap-1 rounded-lg bg-slate-200/70 dark:bg-[#040D21] p-1 border border-slate-200 dark:border-slate-800"
+                            className="inline-flex flex-wrap items-center gap-1 rounded-lg bg-neutral-200/70 dark:bg-[#0A0A0A] p-1 border border-neutral-200 dark:border-neutral-800"
                             role="tablist"
                           >
                             <button
@@ -1015,8 +888,8 @@ export default function App() {
                               onClick={() => setAboutTab('mission')}
                               className={`rounded-md px-4 py-2 text-xs font-semibold transition-colors cursor-pointer ${
                                 aboutTab === 'mission'
-                                  ? 'bg-white dark:bg-[#071A3D] text-slate-900 dark:text-[#00D4FF] shadow-xs'
-                                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                                  ? 'bg-white dark:bg-[#141414] text-neutral-900 dark:text-[#F59E0B] shadow-xs'
+                                  : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white'
                               }`}
                             >
                               {t.about.tabMission}
@@ -1028,8 +901,8 @@ export default function App() {
                               onClick={() => setAboutTab('vision')}
                               className={`rounded-md px-4 py-2 text-xs font-semibold transition-colors cursor-pointer ${
                                 aboutTab === 'vision'
-                                  ? 'bg-white dark:bg-[#071A3D] text-slate-900 dark:text-[#00D4FF] shadow-xs'
-                                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                                  ? 'bg-white dark:bg-[#141414] text-neutral-900 dark:text-[#F59E0B] shadow-xs'
+                                  : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white'
                               }`}
                             >
                               {t.about.tabVision}
@@ -1041,44 +914,44 @@ export default function App() {
                               onClick={() => setAboutTab('governance')}
                               className={`rounded-md px-4 py-2 text-xs font-semibold transition-colors cursor-pointer ${
                                 aboutTab === 'governance'
-                                  ? 'bg-white dark:bg-[#071A3D] text-slate-900 dark:text-[#00D4FF] shadow-xs'
-                                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                                  ? 'bg-white dark:bg-[#141414] text-neutral-900 dark:text-[#F59E0B] shadow-xs'
+                                  : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white'
                               }`}
                             >
                               {t.about.tabGovernance}
                             </button>
                           </div>
 
-                          <div className="mt-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#071A3D]/60 p-6">
+                          <div className="mt-4 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#141414]/60 p-6">
                             {aboutTab === 'mission' && (
                               <div>
-                                <div className="flex items-center gap-2 text-sm font-semibold text-slate-900 dark:text-white">
-                                  <Compass className="h-4 w-4 text-[#0284C7] dark:text-[#00D4FF]" />
+                                <div className="flex items-center gap-2 text-sm font-semibold text-neutral-900 dark:text-white">
+                                  <Compass className="h-4 w-4 text-[#B45309] dark:text-[#F59E0B]" />
                                   <span>{t.about.missionTitle}</span>
                                 </div>
-                                <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                                <p className="mt-2 text-sm leading-relaxed text-neutral-600 dark:text-neutral-300">
                                   {t.about.missionText}
                                 </p>
                               </div>
                             )}
                             {aboutTab === 'vision' && (
                               <div>
-                                <div className="flex items-center gap-2 text-sm font-semibold text-slate-900 dark:text-white">
-                                  <Sparkles className="h-4 w-4 text-[#0284C7] dark:text-[#00D4FF]" />
+                                <div className="flex items-center gap-2 text-sm font-semibold text-neutral-900 dark:text-white">
+                                  <Sparkles className="h-4 w-4 text-[#B45309] dark:text-[#F59E0B]" />
                                   <span>{t.about.visionTitle}</span>
                                 </div>
-                                <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                                <p className="mt-2 text-sm leading-relaxed text-neutral-600 dark:text-neutral-300">
                                   {t.about.visionText}
                                 </p>
                               </div>
                             )}
                             {aboutTab === 'governance' && (
                               <div>
-                                <div className="flex items-center gap-2 text-sm font-semibold text-slate-900 dark:text-white">
-                                  <Award className="h-4 w-4 text-[#0284C7] dark:text-[#00D4FF]" />
+                                <div className="flex items-center gap-2 text-sm font-semibold text-neutral-900 dark:text-white">
+                                  <Award className="h-4 w-4 text-[#B45309] dark:text-[#F59E0B]" />
                                   <span>{t.about.governanceTitle}</span>
                                 </div>
-                                <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                                <p className="mt-2 text-sm leading-relaxed text-neutral-600 dark:text-neutral-300">
                                   {t.about.governanceText}
                                 </p>
                               </div>
@@ -1086,20 +959,20 @@ export default function App() {
                           </div>
                         </div>
 
-                        <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-6 pt-6 border-t border-slate-200 dark:border-slate-800">
+                        <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-6 pt-6 border-t border-neutral-200 dark:border-neutral-800">
                           <div>
-                            <h3 className="font-display text-sm font-bold text-slate-900 dark:text-white">
+                            <h3 className="font-display text-sm font-bold text-neutral-900 dark:text-white">
                               {t.about.focusTitle}
                             </h3>
-                            <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+                            <p className="mt-1 text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
                               {t.about.focusText}
                             </p>
                           </div>
                           <div>
-                            <h3 className="font-display text-sm font-bold text-slate-900 dark:text-white">
+                            <h3 className="font-display text-sm font-bold text-neutral-900 dark:text-white">
                               {t.about.futureTitle}
                             </h3>
-                            <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+                            <p className="mt-1 text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
                               {t.about.futureText}
                             </p>
                           </div>
@@ -1108,7 +981,7 @@ export default function App() {
                     </div>
 
                     <div className="lg:col-span-6 flex flex-col justify-between">
-                      <div className="relative h-full min-h-[420px] rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden bg-slate-900">
+                      <div className="relative h-full min-h-[420px] rounded-2xl border border-neutral-200 dark:border-neutral-800 overflow-hidden bg-neutral-900">
                         {!aboutImgError ? (
                           <img
                             src={ABOUT_IMAGE_PATH}
@@ -1118,8 +991,8 @@ export default function App() {
                             className="h-full w-full object-cover"
                           />
                         ) : (
-                          <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#071A3D] to-[#040D21] p-8 text-center">
-                            <Globe2 className="h-14 w-14 text-[#00D4FF] mb-3" />
+                          <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#141414] to-[#0A0A0A] p-8 text-center">
+                            <Globe2 className="h-14 w-14 text-[#F59E0B] mb-3" />
                             <div className="font-display text-lg font-bold text-white">
                               ASMA Engineering &amp; Innovation Hub
                             </div>
@@ -1127,36 +1000,36 @@ export default function App() {
                         )}
 
                         <div
-                          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#040D21]/90 via-[#040D21]/30 to-transparent"
+                          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0A0A0A]/90 via-[#0A0A0A]/30 to-transparent"
                           aria-hidden="true"
                         />
 
-                        <div className="absolute bottom-5 inset-x-5 rounded-xl border border-white/15 bg-[#040D21]/85 backdrop-blur-md p-5 text-white">
-                          <div className="text-xs font-medium text-[#00D4FF]">
+                        <div className="absolute bottom-5 inset-x-5 rounded-xl border border-white/15 bg-[#0A0A0A]/85 backdrop-blur-md p-5 text-white">
+                          <div className="text-xs font-medium text-[#F59E0B]">
                             Integrated Digital Transformation Lifecycle
                           </div>
                           <div className="mt-3 grid grid-cols-4 gap-2 text-center">
                             <div className="rounded-lg bg-white/5 p-2.5">
-                              <div className="font-mono text-xs font-semibold text-[#00FFFF]">01</div>
-                              <div className="mt-0.5 text-[11px] font-medium text-slate-200">
+                              <div className="font-mono text-xs font-semibold text-[#FBBF24]">01</div>
+                              <div className="mt-0.5 text-[11px] font-medium text-neutral-200">
                                 Assess
                               </div>
                             </div>
                             <div className="rounded-lg bg-white/5 p-2.5">
-                              <div className="font-mono text-xs font-semibold text-[#00FFFF]">02</div>
-                              <div className="mt-0.5 text-[11px] font-medium text-slate-200">
+                              <div className="font-mono text-xs font-semibold text-[#FBBF24]">02</div>
+                              <div className="mt-0.5 text-[11px] font-medium text-neutral-200">
                                 Architect
                               </div>
                             </div>
                             <div className="rounded-lg bg-white/5 p-2.5">
-                              <div className="font-mono text-xs font-semibold text-[#00FFFF]">03</div>
-                              <div className="mt-0.5 text-[11px] font-medium text-slate-200">
+                              <div className="font-mono text-xs font-semibold text-[#FBBF24]">03</div>
+                              <div className="mt-0.5 text-[11px] font-medium text-neutral-200">
                                 Automate
                               </div>
                             </div>
                             <div className="rounded-lg bg-white/5 p-2.5">
-                              <div className="font-mono text-xs font-semibold text-[#00FFFF]">04</div>
-                              <div className="mt-0.5 text-[11px] font-medium text-slate-200">
+                              <div className="font-mono text-xs font-semibold text-[#FBBF24]">04</div>
+                              <div className="mt-0.5 text-[11px] font-medium text-neutral-200">
                                 Secure
                               </div>
                             </div>
@@ -1189,7 +1062,7 @@ export default function App() {
                   {/* Interactive Filter Controls */}
                   <div className="flex flex-wrap items-center justify-between gap-4">
                     <div
-                      className="flex flex-wrap items-center gap-1 rounded-xl bg-slate-200/70 dark:bg-[#071A3D]/80 p-1 border border-slate-200 dark:border-slate-800"
+                      className="flex flex-wrap items-center gap-1 rounded-xl bg-neutral-200/70 dark:bg-[#141414]/80 p-1 border border-neutral-200 dark:border-neutral-800"
                       role="tablist"
                       aria-label="Filter Services by Practice"
                     >
@@ -1209,8 +1082,8 @@ export default function App() {
                           onClick={() => setServiceFilter(tab.id)}
                           className={`rounded-lg px-3.5 py-2 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                             serviceFilter === tab.id
-                              ? 'bg-white dark:bg-[#00D4FF] text-slate-900 dark:text-[#040D21] font-semibold shadow-xs'
-                              : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                              ? 'bg-white dark:bg-[#F59E0B] text-neutral-900 dark:text-[#0A0A0A] font-semibold shadow-xs'
+                              : 'text-neutral-600 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white'
                           }`}
                         >
                           {tab.label}
@@ -1229,48 +1102,48 @@ export default function App() {
                         transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
                         className={`${
                           serviceFilter === 'all' ? service.colSpan : 'lg:col-span-6'
-                        } group relative flex flex-col justify-between rounded-2xl border border-slate-200 dark:border-slate-800/90 hover:border-[#0284C7] dark:hover:border-[#00D4FF]/60 bg-white dark:bg-[#071A3D]/55 backdrop-blur-md p-7 sm:p-8 transition-colors`}
+                        } group relative flex flex-col justify-between rounded-2xl border border-neutral-200 dark:border-neutral-800/90 hover:border-[#B45309] dark:hover:border-[#F59E0B]/60 bg-white dark:bg-[#141414]/55 backdrop-blur-md p-7 sm:p-8 transition-colors`}
                       >
                         <div>
                           <div className="flex items-center justify-between gap-4">
-                            <span className="font-mono text-xs font-semibold text-[#0284C7] dark:text-[#00D4FF]">
+                            <span className="font-mono text-xs font-semibold text-[#B45309] dark:text-[#F59E0B]">
                               {service.index}. {service.shortTitle}
                             </span>
-                            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-[#040D21]/80">
+                            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-neutral-200 dark:border-neutral-700/80 bg-neutral-50 dark:bg-[#0A0A0A]/80">
                               {getServiceIcon(service.category)}
                             </div>
                           </div>
 
-                          <h2 className="mt-4 font-display text-2xl font-bold text-slate-900 dark:text-white">
+                          <h2 className="mt-4 font-display text-2xl font-bold text-neutral-900 dark:text-white">
                             {service.title}
                           </h2>
 
-                          <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                          <p className="mt-2.5 text-sm leading-relaxed text-neutral-600 dark:text-neutral-300">
                             {service.summary}
                           </p>
 
-                          <div className="mt-6 pt-5 border-t border-slate-100 dark:border-slate-800/80">
-                            <div className="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-3">
+                          <div className="mt-6 pt-5 border-t border-neutral-100 dark:border-neutral-800/80">
+                            <div className="text-xs font-semibold text-neutral-500 dark:text-neutral-400 mb-3">
                               {t.services.capabilitiesLabel}
                             </div>
                             <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                               {service.capabilities.map((cap) => (
                                 <li
                                   key={cap}
-                                  className="flex items-center gap-2 text-sm font-medium text-slate-800 dark:text-slate-200"
+                                  className="flex items-center gap-2 text-sm font-medium text-neutral-800 dark:text-neutral-200"
                                 >
-                                  <CheckCircle2 className="h-4 w-4 text-[#0284C7] dark:text-[#00D4FF] shrink-0" />
+                                  <CheckCircle2 className="h-4 w-4 text-[#B45309] dark:text-[#F59E0B] shrink-0" />
                                   <span>{cap}</span>
                                 </li>
                               ))}
                             </ul>
                           </div>
 
-                          <div className="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800/80">
-                            <div className="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2">
+                          <div className="mt-5 pt-4 border-t border-neutral-100 dark:border-neutral-800/80">
+                            <div className="text-xs font-semibold text-neutral-500 dark:text-neutral-400 mb-2">
                               Enterprise Deliverables
                             </div>
-                            <ul className="space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
+                            <ul className="space-y-1.5 text-xs text-neutral-600 dark:text-neutral-300">
                               {service.deliverables.map((del) => (
                                 <li key={del}>· {del}</li>
                               ))}
@@ -1278,12 +1151,12 @@ export default function App() {
                           </div>
                         </div>
 
-                        <div className="mt-8 pt-5 border-t border-slate-200/70 dark:border-slate-800 flex flex-wrap items-center justify-between gap-4">
+                        <div className="mt-8 pt-5 border-t border-neutral-200/70 dark:border-neutral-800 flex flex-wrap items-center justify-between gap-4">
                           <div>
-                            <div className="font-mono text-sm font-semibold text-[#0284C7] dark:text-[#00FFFF] tabular-nums">
+                            <div className="font-mono text-sm font-semibold text-[#B45309] dark:text-[#FBBF24] tabular-nums">
                               {service.impactMetric}
                             </div>
-                            <div className="text-xs text-slate-500 dark:text-slate-400">
+                            <div className="text-xs text-neutral-500 dark:text-neutral-400">
                               {service.impactDetail}
                             </div>
                           </div>
@@ -1291,7 +1164,7 @@ export default function App() {
                           <button
                             type="button"
                             onClick={() => openConsultation(service.title)}
-                            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-900 dark:text-[#00D4FF] group-hover:text-[#0284C7] dark:group-hover:text-[#00FFFF] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                            className="inline-flex items-center gap-1.5 text-xs font-semibold text-neutral-900 dark:text-[#F59E0B] group-hover:text-[#B45309] dark:group-hover:text-[#FBBF24] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                           >
                             <span>
                               {t.services.consultPrefix} {service.shortTitle}
@@ -1324,7 +1197,7 @@ export default function App() {
               <section className="py-16 lg:py-24">
                 <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                   <div
-                    className="inline-flex flex-wrap items-center gap-1 rounded-xl bg-slate-200/70 dark:bg-[#071A3D]/80 p-1 border border-slate-200 dark:border-slate-800"
+                    className="inline-flex flex-wrap items-center gap-1 rounded-xl bg-neutral-200/70 dark:bg-[#141414]/80 p-1 border border-neutral-200 dark:border-neutral-800"
                     role="tablist"
                     aria-label="Filter Technology Stack"
                   >
@@ -1343,8 +1216,8 @@ export default function App() {
                         onClick={() => setTechFilter(domain)}
                         className={`rounded-lg px-3.5 py-2 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                           techFilter === domain
-                            ? 'bg-white dark:bg-[#00D4FF] text-slate-900 dark:text-[#040D21] font-semibold shadow-xs'
-                            : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                            ? 'bg-white dark:bg-[#F59E0B] text-neutral-900 dark:text-[#0A0A0A] font-semibold shadow-xs'
+                            : 'text-neutral-600 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white'
                         }`}
                       >
                         {domain}
@@ -1363,17 +1236,17 @@ export default function App() {
                             onClick={() => setSelectedTech(tech)}
                             className={`text-left rounded-xl border p-5 transition-all duration-150 cursor-pointer ${
                               isSelected
-                                ? 'border-[#0284C7] dark:border-[#00D4FF] bg-[#0284C7]/5 dark:bg-[#00D4FF]/10 shadow-sm'
-                                : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-[#071A3D]/45 hover:border-slate-300 dark:hover:border-slate-700'
+                                ? 'border-[#B45309] dark:border-[#F59E0B] bg-[#B45309]/5 dark:bg-[#F59E0B]/10 shadow-sm'
+                                : 'border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#141414]/45 hover:border-neutral-300 dark:hover:border-neutral-700'
                             }`}
                           >
-                            <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                            <div className="text-[11px] font-medium text-neutral-500 dark:text-neutral-400">
                               {tech.domain}
                             </div>
-                            <div className="mt-1.5 font-display text-base font-bold text-slate-900 dark:text-white">
+                            <div className="mt-1.5 font-display text-base font-bold text-neutral-900 dark:text-white">
                               {tech.name}
                             </div>
-                            <div className="mt-1 text-xs text-[#0284C7] dark:text-[#00D4FF] font-medium">
+                            <div className="mt-1 text-xs text-[#B45309] dark:text-[#F59E0B] font-medium">
                               {tech.role}
                             </div>
                           </button>
@@ -1381,24 +1254,24 @@ export default function App() {
                       })}
                     </div>
 
-                    <div className="lg:col-span-4 rounded-2xl border border-slate-200 dark:border-[#00D4FF]/30 bg-white dark:bg-[#071A3D]/80 p-7">
-                      <div className="text-xs font-medium text-[#0284C7] dark:text-[#00D4FF]">
+                    <div className="lg:col-span-4 rounded-2xl border border-neutral-200 dark:border-[#F59E0B]/30 bg-white dark:bg-[#141414]/80 p-7">
+                      <div className="text-xs font-medium text-[#B45309] dark:text-[#F59E0B]">
                         {t.technology.specKicker} · {selectedTech.domain}
                       </div>
-                      <h3 className="mt-2 font-display text-2xl font-bold text-slate-900 dark:text-white">
+                      <h3 className="mt-2 font-display text-2xl font-bold text-neutral-900 dark:text-white">
                         {selectedTech.name}
                       </h3>
-                      <div className="mt-1 text-sm font-medium text-slate-700 dark:text-slate-300">
+                      <div className="mt-1 text-sm font-medium text-neutral-700 dark:text-neutral-300">
                         {selectedTech.role}
                       </div>
-                      <p className="mt-4 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                      <p className="mt-4 text-sm leading-relaxed text-neutral-600 dark:text-neutral-300">
                         {selectedTech.enterpriseUse}
                       </p>
-                      <div className="mt-6 pt-5 border-t border-slate-200 dark:border-slate-800">
+                      <div className="mt-6 pt-5 border-t border-neutral-200 dark:border-neutral-800">
                         <button
                           type="button"
                           onClick={() => openConsultation(`${selectedTech.name} Architecture`)}
-                          className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-[#071A3D] dark:bg-[#00D4FF] px-4 py-2.5 text-xs font-semibold text-white dark:text-[#040D21] hover:bg-[#0B2559] dark:hover:bg-[#00FFFF] transition-colors cursor-pointer"
+                          className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-[#141414] dark:bg-[#F59E0B] px-4 py-2.5 text-xs font-semibold text-white dark:text-[#0A0A0A] hover:bg-[#262626] dark:hover:bg-[#FBBF24] transition-colors cursor-pointer"
                         >
                           <span>
                             {t.technology.discussPrefix} {selectedTech.name}
@@ -1439,19 +1312,19 @@ export default function App() {
                             onClick={() => setSelectedIndustry(ind)}
                             className={`flex flex-col justify-between rounded-xl border p-4 text-left transition-all duration-150 cursor-pointer ${
                               active
-                                ? 'border-[#0284C7] dark:border-[#00D4FF] bg-[#0284C7]/8 dark:bg-[#00D4FF]/15 text-slate-900 dark:text-white shadow-sm'
-                                : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-[#040D21]/60 text-slate-700 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-700'
+                                ? 'border-[#B45309] dark:border-[#F59E0B] bg-[#B45309]/8 dark:bg-[#F59E0B]/15 text-neutral-900 dark:text-white shadow-sm'
+                                : 'border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#0A0A0A]/60 text-neutral-700 dark:text-neutral-300 hover:border-neutral-300 dark:hover:border-neutral-700'
                             }`}
                           >
                             <div className="flex items-center justify-between">
-                              <span className="font-mono text-[11px] text-slate-400">
+                              <span className="font-mono text-[11px] text-neutral-400">
                                 {ind.sectorCode}
                               </span>
                               <span
                                 className={
                                   active
-                                    ? 'text-[#0284C7] dark:text-[#00D4FF]'
-                                    : 'text-slate-400 dark:text-slate-500'
+                                    ? 'text-[#B45309] dark:text-[#F59E0B]'
+                                    : 'text-neutral-400 dark:text-neutral-500'
                                 }
                               >
                                 {getIndustryIcon(ind.id)}
@@ -1463,40 +1336,40 @@ export default function App() {
                       })}
                     </div>
 
-                    <div className="lg:col-span-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#071A3D]/70 p-7 sm:p-8 flex flex-col justify-between">
+                    <div className="lg:col-span-5 rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#141414]/70 p-7 sm:p-8 flex flex-col justify-between">
                       <div>
-                        <div className="text-xs font-medium text-[#0284C7] dark:text-[#00D4FF]">
+                        <div className="text-xs font-medium text-[#B45309] dark:text-[#F59E0B]">
                           {selectedIndustry.sectorCode} · {selectedIndustry.name} Sector Blueprint
                         </div>
-                        <h2 className="mt-2 font-display text-2xl font-bold text-slate-900 dark:text-white">
+                        <h2 className="mt-2 font-display text-2xl font-bold text-neutral-900 dark:text-white">
                           {selectedIndustry.headline}
                         </h2>
-                        <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                        <p className="mt-3 text-sm leading-relaxed text-neutral-600 dark:text-neutral-300">
                           {selectedIndustry.description}
                         </p>
 
                         <div className="mt-6 space-y-2">
-                          <div className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                          <div className="text-xs font-semibold text-neutral-500 dark:text-neutral-400">
                             {t.industries.deliverablesLabel}
                           </div>
                           {selectedIndustry.solutions.map((sol) => (
                             <div
                               key={sol}
-                              className="flex items-center gap-2 text-sm font-medium text-slate-800 dark:text-slate-200"
+                              className="flex items-center gap-2 text-sm font-medium text-neutral-800 dark:text-neutral-200"
                             >
-                              <CheckCircle2 className="h-4 w-4 text-[#0284C7] dark:text-[#00D4FF] shrink-0" />
+                              <CheckCircle2 className="h-4 w-4 text-[#B45309] dark:text-[#F59E0B] shrink-0" />
                               <span>{sol}</span>
                             </div>
                           ))}
                         </div>
                       </div>
 
-                      <div className="mt-8 pt-5 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-4">
+                      <div className="mt-8 pt-5 border-t border-neutral-200 dark:border-neutral-800 flex flex-wrap items-center justify-between gap-4">
                         <div>
-                          <div className="text-xs text-slate-500 dark:text-slate-400">
+                          <div className="text-xs text-neutral-500 dark:text-neutral-400">
                             {t.industries.impactLabel}
                           </div>
-                          <div className="font-mono text-xs font-semibold text-[#0284C7] dark:text-[#00FFFF]">
+                          <div className="font-mono text-xs font-semibold text-[#B45309] dark:text-[#FBBF24]">
                             {selectedIndustry.outcomeMetric}
                           </div>
                         </div>
@@ -1505,7 +1378,7 @@ export default function App() {
                           onClick={() =>
                             openConsultation(`${selectedIndustry.name} Industry Solutions`)
                           }
-                          className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-900 dark:text-[#00D4FF] hover:underline whitespace-nowrap cursor-pointer"
+                          className="inline-flex items-center gap-1.5 text-xs font-semibold text-neutral-900 dark:text-[#F59E0B] hover:underline whitespace-nowrap cursor-pointer"
                         >
                           <span>{t.industries.exploreCaseStudies}</span>
                           <ArrowRight className="h-3.5 w-3.5" />
@@ -1516,7 +1389,6 @@ export default function App() {
                 </div>
               </section>
 
-              {renderTestimonialsSection()}
               {renderCtaBanner()}
             </motion.div>
           )}
@@ -1540,18 +1412,18 @@ export default function App() {
                 <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
                     {/* Left Column: Contact Form */}
-                    <div className="lg:col-span-7 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#071A3D]/60 p-7 sm:p-10">
-                      <div className="text-xs font-medium text-[#0284C7] dark:text-[#00D4FF]">
+                    <div className="lg:col-span-7 rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#141414]/60 p-7 sm:p-10">
+                      <div className="text-xs font-medium text-[#B45309] dark:text-[#F59E0B]">
                         {t.contact.kicker}
                       </div>
-                      <h2 className="mt-2 font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+                      <h2 className="mt-2 font-display text-2xl sm:text-3xl font-bold text-neutral-900 dark:text-white">
                         {t.contact.title}
                       </h2>
-                      <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
+                      <p className="mt-2 text-sm text-neutral-600 dark:text-neutral-300">
                         {t.contact.subtitlePrefix}{' '}
                         <a
                           href={COMPANY_INFO.phoneHref}
-                          className="font-mono font-semibold text-[#0284C7] dark:text-[#00D4FF] hover:underline"
+                          className="font-mono font-semibold text-[#B45309] dark:text-[#F59E0B] hover:underline"
                         >
                           {COMPANY_INFO.phone}
                         </a>
@@ -1559,12 +1431,12 @@ export default function App() {
                       </p>
 
                       {contactSubmitted ? (
-                        <div className="mt-8 rounded-xl border border-[#00D4FF]/40 bg-[#00D4FF]/10 p-6 text-center">
-                          <CheckCircle2 className="mx-auto h-10 w-10 text-[#0284C7] dark:text-[#00D4FF]" />
-                          <h3 className="mt-3 font-display text-xl font-bold text-slate-900 dark:text-white">
+                        <div className="mt-8 rounded-xl border border-[#F59E0B]/40 bg-[#F59E0B]/10 p-6 text-center">
+                          <CheckCircle2 className="mx-auto h-10 w-10 text-[#B45309] dark:text-[#F59E0B]" />
+                          <h3 className="mt-3 font-display text-xl font-bold text-neutral-900 dark:text-white">
                             Inquiry Received by ASMA Intelligent Systems
                           </h3>
-                          <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-300">
+                          <p className="mt-1.5 text-sm text-neutral-600 dark:text-neutral-300">
                             Thank you, <span className="font-semibold">{contactForm.name}</span>. A
                             principal solutions architect will contact you at{' '}
                             <span className="font-mono">{contactForm.email}</span> or{' '}
@@ -1582,7 +1454,7 @@ export default function App() {
                                 message: '',
                               });
                             }}
-                            className="mt-5 inline-flex items-center gap-2 rounded-lg bg-[#071A3D] dark:bg-[#00D4FF] px-5 py-2.5 text-xs font-semibold text-white dark:text-[#040D21] cursor-pointer"
+                            className="mt-5 inline-flex items-center gap-2 rounded-lg bg-[#141414] dark:bg-[#F59E0B] px-5 py-2.5 text-xs font-semibold text-white dark:text-[#0A0A0A] cursor-pointer"
                           >
                             Send Another Message
                           </button>
@@ -1599,7 +1471,7 @@ export default function App() {
                             <div>
                               <label
                                 htmlFor="contact-name"
-                                className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5"
+                                className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1.5"
                               >
                                 {t.contact.nameLabel}
                               </label>
@@ -1611,14 +1483,14 @@ export default function App() {
                                   setContactForm({ ...contactForm, name: e.target.value })
                                 }
                                 placeholder="Enter your full name"
-                                className="w-full rounded-lg border border-slate-300 dark:border-slate-700/80 bg-slate-50 dark:bg-[#040D21]/80 px-4 py-2.5 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-[#00D4FF] focus:outline-none"
+                                className="w-full rounded-lg border border-neutral-300 dark:border-neutral-700/80 bg-neutral-50 dark:bg-[#0A0A0A]/80 px-4 py-2.5 text-sm text-neutral-900 dark:text-white placeholder:text-neutral-400 focus:border-[#F59E0B] focus:outline-none"
                                 required
                               />
                             </div>
                             <div>
                               <label
                                 htmlFor="contact-email"
-                                className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5"
+                                className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1.5"
                               >
                                 {t.contact.emailLabel}
                               </label>
@@ -1630,7 +1502,7 @@ export default function App() {
                                   setContactForm({ ...contactForm, email: e.target.value })
                                 }
                                 placeholder="name@company.com"
-                                className="w-full rounded-lg border border-slate-300 dark:border-slate-700/80 bg-slate-50 dark:bg-[#040D21]/80 px-4 py-2.5 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-[#00D4FF] focus:outline-none"
+                                className="w-full rounded-lg border border-neutral-300 dark:border-neutral-700/80 bg-neutral-50 dark:bg-[#0A0A0A]/80 px-4 py-2.5 text-sm text-neutral-900 dark:text-white placeholder:text-neutral-400 focus:border-[#F59E0B] focus:outline-none"
                                 required
                               />
                             </div>
@@ -1640,7 +1512,7 @@ export default function App() {
                             <div>
                               <label
                                 htmlFor="contact-phone"
-                                className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5"
+                                className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1.5"
                               >
                                 {t.contact.phoneLabel}
                               </label>
@@ -1652,14 +1524,14 @@ export default function App() {
                                   setContactForm({ ...contactForm, phone: e.target.value })
                                 }
                                 placeholder="+91 81050 13336"
-                                className="w-full rounded-lg border border-slate-300 dark:border-slate-700/80 bg-slate-50 dark:bg-[#040D21]/80 px-4 py-2.5 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-[#00D4FF] focus:outline-none"
+                                className="w-full rounded-lg border border-neutral-300 dark:border-neutral-700/80 bg-neutral-50 dark:bg-[#0A0A0A]/80 px-4 py-2.5 text-sm text-neutral-900 dark:text-white placeholder:text-neutral-400 focus:border-[#F59E0B] focus:outline-none"
                                 required
                               />
                             </div>
                             <div>
                               <label
                                 htmlFor="contact-company"
-                                className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5"
+                                className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1.5"
                               >
                                 {t.contact.companyLabel}
                               </label>
@@ -1671,7 +1543,7 @@ export default function App() {
                                   setContactForm({ ...contactForm, company: e.target.value })
                                 }
                                 placeholder="Your organization name"
-                                className="w-full rounded-lg border border-slate-300 dark:border-slate-700/80 bg-slate-50 dark:bg-[#040D21]/80 px-4 py-2.5 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-[#00D4FF] focus:outline-none"
+                                className="w-full rounded-lg border border-neutral-300 dark:border-neutral-700/80 bg-neutral-50 dark:bg-[#0A0A0A]/80 px-4 py-2.5 text-sm text-neutral-900 dark:text-white placeholder:text-neutral-400 focus:border-[#F59E0B] focus:outline-none"
                               />
                             </div>
                           </div>
@@ -1679,7 +1551,7 @@ export default function App() {
                           <div>
                             <label
                               htmlFor="contact-message"
-                              className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5"
+                              className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1.5"
                             >
                               {t.contact.messageLabel}
                             </label>
@@ -1691,14 +1563,14 @@ export default function App() {
                                 setContactForm({ ...contactForm, message: e.target.value })
                               }
                               placeholder="Tell us about your AI, Cloud, Cybersecurity, Infrastructure, or Software Engineering requirements..."
-                              className="w-full rounded-lg border border-slate-300 dark:border-slate-700/80 bg-slate-50 dark:bg-[#040D21]/80 px-4 py-2.5 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-[#00D4FF] focus:outline-none"
+                              className="w-full rounded-lg border border-neutral-300 dark:border-neutral-700/80 bg-neutral-50 dark:bg-[#0A0A0A]/80 px-4 py-2.5 text-sm text-neutral-900 dark:text-white placeholder:text-neutral-400 focus:border-[#F59E0B] focus:outline-none"
                               required
                             />
                           </div>
 
                           <button
                             type="submit"
-                            className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#00D4FF] px-6 py-3.5 text-sm font-semibold text-[#040D21] hover:bg-[#00FFFF] transition-colors cursor-pointer whitespace-nowrap"
+                            className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#F59E0B] px-6 py-3.5 text-sm font-semibold text-[#0A0A0A] hover:bg-[#FBBF24] transition-colors cursor-pointer whitespace-nowrap"
                           >
                             <Send className="h-4 w-4" />
                             <span>{t.contact.submitButton}</span>
@@ -1709,22 +1581,22 @@ export default function App() {
 
                     {/* Right Column: Direct Channels & Map */}
                     <div className="lg:col-span-5 space-y-6">
-                      <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#071A3D]/60 p-7">
-                        <h3 className="font-display text-lg font-bold text-slate-900 dark:text-white">
+                      <div className="rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#141414]/60 p-7">
+                        <h3 className="font-display text-lg font-bold text-neutral-900 dark:text-white">
                           {t.contact.directChannelsTitle}
                         </h3>
                         <div className="mt-5 space-y-4 text-sm">
                           <div className="flex items-start gap-3.5">
-                            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#00D4FF]/15 text-[#0284C7] dark:text-[#00D4FF] shrink-0">
+                            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#F59E0B]/15 text-[#B45309] dark:text-[#F59E0B] shrink-0">
                               <Phone className="h-4 w-4" />
                             </div>
                             <div>
-                              <div className="text-xs text-slate-500 dark:text-slate-400">
+                              <div className="text-xs text-neutral-500 dark:text-neutral-400">
                                 24/7 Enterprise &amp; Consultation Line
                               </div>
                               <a
                                 href={COMPANY_INFO.phoneHref}
-                                className="font-mono text-base font-bold text-slate-900 dark:text-white hover:text-[#0284C7] dark:hover:text-[#00D4FF] transition-colors"
+                                className="font-mono text-base font-bold text-neutral-900 dark:text-white hover:text-[#B45309] dark:hover:text-[#F59E0B] transition-colors"
                               >
                                 {COMPANY_INFO.phone}
                               </a>
@@ -1732,16 +1604,16 @@ export default function App() {
                           </div>
 
                           <div className="flex items-start gap-3.5">
-                            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#00D4FF]/15 text-[#0284C7] dark:text-[#00D4FF] shrink-0">
+                            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#F59E0B]/15 text-[#B45309] dark:text-[#F59E0B] shrink-0">
                               <Mail className="h-4 w-4" />
                             </div>
                             <div>
-                              <div className="text-xs text-slate-500 dark:text-slate-400">
+                              <div className="text-xs text-neutral-500 dark:text-neutral-400">
                                 Architecture &amp; RFP Desk
                               </div>
                               <a
                                 href={`mailto:${COMPANY_INFO.email}`}
-                                className="font-medium text-slate-900 dark:text-white hover:text-[#0284C7] dark:hover:text-[#00D4FF] transition-colors"
+                                className="font-medium text-neutral-900 dark:text-white hover:text-[#B45309] dark:hover:text-[#F59E0B] transition-colors"
                               >
                                 {COMPANY_INFO.email}
                               </a>
@@ -1749,36 +1621,36 @@ export default function App() {
                           </div>
 
                           <div className="flex items-start gap-3.5">
-                            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#00D4FF]/15 text-[#0284C7] dark:text-[#00D4FF] shrink-0">
+                            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#F59E0B]/15 text-[#B45309] dark:text-[#F59E0B] shrink-0">
                               <MapPin className="h-4 w-4" />
                             </div>
                             <div>
-                              <div className="text-xs text-slate-500 dark:text-slate-400">
+                              <div className="text-xs text-neutral-500 dark:text-neutral-400">
                                 Corporate Headquarters
                               </div>
-                              <div className="font-medium text-slate-900 dark:text-white">
+                              <div className="font-medium text-neutral-900 dark:text-white">
                                 {COMPANY_INFO.headquarters}
                               </div>
                             </div>
                           </div>
 
                           <div className="flex items-start gap-3.5">
-                            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#00D4FF]/15 text-[#0284C7] dark:text-[#00D4FF] shrink-0">
+                            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#F59E0B]/15 text-[#B45309] dark:text-[#F59E0B] shrink-0">
                               <Building2 className="h-4 w-4" />
                             </div>
                             <div>
-                              <div className="text-xs text-slate-500 dark:text-slate-400">
+                              <div className="text-xs text-neutral-500 dark:text-neutral-400">
                                 Regional Office
                               </div>
-                              <div className="font-medium text-slate-900 dark:text-white">
+                              <div className="font-medium text-neutral-900 dark:text-white">
                                 {COMPANY_INFO.regionalOffice}
                               </div>
                             </div>
                           </div>
                         </div>
 
-                        <div className="mt-6 pt-5 border-t border-slate-200 dark:border-slate-800">
-                          <div className="text-xs font-medium text-slate-500 dark:text-slate-400 mb-3">
+                        <div className="mt-6 pt-5 border-t border-neutral-200 dark:border-neutral-800">
+                          <div className="text-xs font-medium text-neutral-500 dark:text-neutral-400 mb-3">
                             {t.contact.socialLabel}
                           </div>
                           <div className="flex items-center gap-3">
@@ -1821,7 +1693,7 @@ export default function App() {
                                 type="button"
                                 onClick={() => openConsultation(`Social Inquiry via ${social.name}`)}
                                 aria-label={social.name}
-                                className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#040D21] text-slate-700 dark:text-slate-200 hover:border-[#00D4FF] hover:text-[#0284C7] dark:hover:text-[#00D4FF] transition-colors cursor-pointer"
+                                className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-neutral-200 dark:border-neutral-700 bg-neutral-50 dark:bg-[#0A0A0A] text-neutral-700 dark:text-neutral-200 hover:border-[#F59E0B] hover:text-[#B45309] dark:hover:text-[#F59E0B] transition-colors cursor-pointer"
                               >
                                 {social.svg}
                               </button>
@@ -1831,9 +1703,9 @@ export default function App() {
                       </div>
 
                       {/* Interactive Map */}
-                      <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#071A3D]/60 overflow-hidden">
-                        <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 px-5 py-3">
-                          <span className="text-xs font-semibold text-slate-800 dark:text-slate-200">
+                      <div className="rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#141414]/60 overflow-hidden">
+                        <div className="flex items-center justify-between border-b border-neutral-200 dark:border-neutral-800 px-5 py-3">
+                          <span className="text-xs font-semibold text-neutral-800 dark:text-neutral-200">
                             {t.contact.mapTitle}
                           </span>
                           <div className="flex items-center gap-1">
@@ -1848,8 +1720,8 @@ export default function App() {
                                 onClick={() => setMapRegion(loc.id as 'hq' | 'regional' | 'soc')}
                                 className={`rounded px-2 py-1 text-[11px] font-medium transition-colors cursor-pointer ${
                                   mapRegion === loc.id
-                                    ? 'bg-[#00D4FF] text-[#040D21] font-semibold'
-                                    : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                                    ? 'bg-[#F59E0B] text-[#0A0A0A] font-semibold'
+                                    : 'text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white'
                                 }`}
                               >
                                 {loc.label}
@@ -1858,7 +1730,7 @@ export default function App() {
                           </div>
                         </div>
 
-                        <div className="relative h-56 w-full bg-[#040D21] p-5 flex flex-col justify-between overflow-hidden">
+                        <div className="relative h-56 w-full bg-[#0A0A0A] p-5 flex flex-col justify-between overflow-hidden">
                           <svg
                             className="pointer-events-none absolute inset-0 h-full w-full opacity-25"
                             viewBox="0 0 400 220"
@@ -1867,21 +1739,21 @@ export default function App() {
                           >
                             <path
                               d="M0 40H400M0 80H400M0 120H400M0 160H400M0 200H400M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220M360 0V220"
-                              stroke="#00D4FF"
+                              stroke="#F59E0B"
                               strokeWidth="0.6"
                             />
                             <path
                               d="M30 170 Q 140 60 230 110 T 370 55"
-                              stroke="#00FFFF"
+                              stroke="#FBBF24"
                               strokeWidth="1.5"
                               strokeDasharray="4 4"
                             />
-                            <circle cx="230" cy="110" r="28" stroke="#00D4FF" strokeOpacity="0.4" />
-                            <circle cx="230" cy="110" r="6" fill="#00FFFF" />
+                            <circle cx="230" cy="110" r="28" stroke="#F59E0B" strokeOpacity="0.4" />
+                            <circle cx="230" cy="110" r="6" fill="#FBBF24" />
                           </svg>
 
                           <div className="relative z-10 flex items-center justify-between">
-                            <span className="font-mono text-[11px] text-[#00D4FF] tabular-nums">
+                            <span className="font-mono text-[11px] text-[#F59E0B] tabular-nums">
                               {mapRegion === 'hq' && '11.6643° N, 78.1460° E · Salem Corporate HQ'}
                               {mapRegion === 'regional' &&
                                 '12.9716° N, 77.5946° E · Bengaluru Regional Office'}
@@ -1889,7 +1761,7 @@ export default function App() {
                             </span>
                           </div>
 
-                          <div className="relative z-10 rounded-xl border border-white/15 bg-[#071A3D]/90 backdrop-blur-md p-3.5 text-white">
+                          <div className="relative z-10 rounded-xl border border-white/15 bg-[#141414]/90 backdrop-blur-md p-3.5 text-white">
                             <div className="flex items-center justify-between gap-2">
                               <div>
                                 <div className="text-xs font-bold">
@@ -1899,7 +1771,7 @@ export default function App() {
                                     'ASMA Regional Office & Cloud Engineering Hub'}
                                   {mapRegion === 'soc' && 'ASMA 24/7 Security Operations Center'}
                                 </div>
-                                <div className="text-[11px] text-slate-300 mt-0.5">
+                                <div className="text-[11px] text-neutral-300 mt-0.5">
                                   {mapRegion === 'regional'
                                     ? COMPANY_INFO.regionalOffice
                                     : COMPANY_INFO.headquarters}{' '}
@@ -1909,7 +1781,7 @@ export default function App() {
                               <button
                                 type="button"
                                 onClick={() => openConsultation('On-Site Executive Briefing')}
-                                className="rounded-lg bg-[#00D4FF] px-3 py-1.5 text-[11px] font-semibold text-[#040D21] hover:bg-[#00FFFF] whitespace-nowrap shrink-0 cursor-pointer"
+                                className="rounded-lg bg-[#F59E0B] px-3 py-1.5 text-[11px] font-semibold text-[#0A0A0A] hover:bg-[#FBBF24] whitespace-nowrap shrink-0 cursor-pointer"
                               >
                                 {t.contact.bookVisit}
                               </button>
@@ -1929,19 +1801,19 @@ export default function App() {
       </main>
 
       {/* Global Footer */}
-      <footer className="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#030917] pt-16 pb-12 text-sm">
+      <footer className="border-t border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#050505] pt-16 pb-12 text-sm">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-slate-200 dark:border-slate-800/80">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-neutral-200 dark:border-neutral-800/80">
             <div className="lg:col-span-4 space-y-4">
               <BrandLogo compact={false} />
-              <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-400 max-w-sm">
+              <p className="text-xs leading-relaxed text-neutral-600 dark:text-neutral-400 max-w-sm">
                 {t.footer.description}
               </p>
-              <div className="pt-1 font-mono text-xs text-slate-700 dark:text-slate-300">
+              <div className="pt-1 font-mono text-xs text-neutral-700 dark:text-neutral-300">
                 Direct Line:{' '}
                 <a
                   href={COMPANY_INFO.phoneHref}
-                  className="font-semibold text-[#0284C7] dark:text-[#00D4FF] hover:underline"
+                  className="font-semibold text-[#B45309] dark:text-[#F59E0B] hover:underline"
                 >
                   {COMPANY_INFO.phone}
                 </a>
@@ -1949,16 +1821,16 @@ export default function App() {
             </div>
 
             <div className="lg:col-span-2 space-y-3">
-              <div className="font-display text-xs font-bold text-slate-900 dark:text-white">
+              <div className="font-display text-xs font-bold text-neutral-900 dark:text-white">
                 {t.footer.quickLinks}
               </div>
-              <ul className="space-y-2 text-xs text-slate-600 dark:text-slate-400">
+              <ul className="space-y-2 text-xs text-neutral-600 dark:text-neutral-400">
                 {navTabs.map((tab) => (
                   <li key={tab.id}>
                     <button
                       type="button"
                       onClick={() => navigateToPage(tab.id)}
-                      className="hover:text-[#0284C7] dark:hover:text-[#00D4FF] cursor-pointer"
+                      className="hover:text-[#B45309] dark:hover:text-[#F59E0B] cursor-pointer"
                     >
                       {tab.label}
                     </button>
@@ -1968,10 +1840,10 @@ export default function App() {
             </div>
 
             <div className="lg:col-span-3 space-y-3">
-              <div className="font-display text-xs font-bold text-slate-900 dark:text-white">
+              <div className="font-display text-xs font-bold text-neutral-900 dark:text-white">
                 {t.footer.services}
               </div>
-              <ul className="space-y-2 text-xs text-slate-600 dark:text-slate-400">
+              <ul className="space-y-2 text-xs text-neutral-600 dark:text-neutral-400">
                 {SERVICES_DATA.map((s) => (
                   <li key={s.id}>
                     <button
@@ -1980,7 +1852,7 @@ export default function App() {
                         setServiceFilter(s.category);
                         navigateToPage('services');
                       }}
-                      className="text-left hover:text-[#0284C7] dark:hover:text-[#00D4FF] transition-colors cursor-pointer"
+                      className="text-left hover:text-[#B45309] dark:hover:text-[#F59E0B] transition-colors cursor-pointer"
                     >
                       {s.title}
                     </button>
@@ -1990,20 +1862,20 @@ export default function App() {
             </div>
 
             <div className="lg:col-span-3 space-y-3">
-              <div className="font-display text-xs font-bold text-slate-900 dark:text-white">
+              <div className="font-display text-xs font-bold text-neutral-900 dark:text-white">
                 {t.footer.contactInfo}
               </div>
-              <div className="space-y-2 text-xs text-slate-600 dark:text-slate-400">
+              <div className="space-y-2 text-xs text-neutral-600 dark:text-neutral-400">
                 <div>Phone: {COMPANY_INFO.phone}</div>
                 <div>Email: {COMPANY_INFO.email}</div>
                 <div>Corporate HQ: {COMPANY_INFO.headquarters}</div>
                 <div>Regional Office: {COMPANY_INFO.regionalOffice}</div>
               </div>
-              <div className="pt-2 flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
+              <div className="pt-2 flex items-center gap-3 text-xs text-neutral-500 dark:text-neutral-400">
                 <button
                   type="button"
                   onClick={() => navigateToPage('contact')}
-                  className="hover:text-[#00D4FF] cursor-pointer"
+                  className="hover:text-[#F59E0B] cursor-pointer"
                 >
                   Facebook
                 </button>
@@ -2011,7 +1883,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => navigateToPage('contact')}
-                  className="hover:text-[#00D4FF] cursor-pointer"
+                  className="hover:text-[#F59E0B] cursor-pointer"
                 >
                   Instagram
                 </button>
@@ -2019,7 +1891,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => navigateToPage('contact')}
-                  className="hover:text-[#00D4FF] cursor-pointer"
+                  className="hover:text-[#F59E0B] cursor-pointer"
                 >
                   LinkedIn
                 </button>
@@ -2027,7 +1899,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => navigateToPage('contact')}
-                  className="hover:text-[#00D4FF] cursor-pointer"
+                  className="hover:text-[#F59E0B] cursor-pointer"
                 >
                   YouTube
                 </button>
@@ -2035,7 +1907,7 @@ export default function App() {
             </div>
           </div>
 
-          <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
+          <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500 dark:text-neutral-400">
             <div>{t.footer.rights}</div>
             <div className="flex items-center gap-4">
               <span>{t.hero.tagline}</span>
@@ -2043,7 +1915,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => openConsultation()}
-                className="font-medium text-[#0284C7] dark:text-[#00D4FF] hover:underline cursor-pointer"
+                className="font-medium text-[#B45309] dark:text-[#F59E0B] hover:underline cursor-pointer"
               >
                 {t.footer.scheduleConsultation}
               </button>

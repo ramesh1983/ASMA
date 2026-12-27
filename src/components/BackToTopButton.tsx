@@ -56,7 +56,7 @@ export const BackToTopButton: React.FC = () => {
           transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
           aria-label="Back to top of page"
           title="Back to top"
-          className="group fixed bottom-20 right-5 z-40 inline-flex h-12 w-12 items-center justify-center rounded-full border border-slate-200/90 dark:border-[#00D4FF]/40 bg-white/85 dark:bg-[#071A3D]/85 backdrop-blur-xl text-slate-800 dark:text-[#00D4FF] shadow-lg shadow-slate-950/20 dark:shadow-[#00D4FF]/15 hover:border-[#0284C7] dark:hover:border-[#00FFFF] hover:text-[#0284C7] dark:hover:text-[#00FFFF] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00D4FF]"
+          className="group fixed bottom-20 right-5 z-40 inline-flex h-12 w-12 items-center justify-center rounded-full border border-neutral-200/90 dark:border-[#F59E0B]/40 bg-white/85 dark:bg-[#141414]/85 backdrop-blur-xl text-neutral-800 dark:text-[#F59E0B] shadow-lg shadow-neutral-950/20 dark:shadow-[#F59E0B]/15 hover:border-[#B45309] dark:hover:border-[#FBBF24] hover:text-[#B45309] dark:hover:text-[#FBBF24] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F59E0B]"
         >
           {/* Circular Scroll Progress Ring */}
           <svg
@@ -83,7 +83,7 @@ export const BackToTopButton: React.FC = () => {
               strokeDasharray={circumference}
               strokeDashoffset={strokeDashoffset}
               strokeLinecap="round"
-              className="text-[#0284C7] dark:text-[#00FFFF] transition-all duration-150"
+              className="text-[#B45309] dark:text-[#FBBF24] transition-all duration-150"
             />
           </svg>
 

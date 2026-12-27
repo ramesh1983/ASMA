@@ -44,12 +44,12 @@ export const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-label="Select Language"
-        className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-700/90 bg-slate-50/90 dark:bg-[#071A3D]/85 px-2.5 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-[#0284C7] dark:hover:border-[#00D4FF] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+        className="inline-flex items-center gap-1.5 rounded-lg border border-neutral-200 dark:border-neutral-700/90 bg-neutral-50/90 dark:bg-[#141414]/85 px-2.5 py-2 text-xs font-medium text-neutral-700 dark:text-neutral-200 hover:border-[#B45309] dark:hover:border-[#F59E0B] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
       >
-        <Globe className="h-3.5 w-3.5 text-[#0284C7] dark:text-[#00D4FF]" />
+        <Globe className="h-3.5 w-3.5 text-[#B45309] dark:text-[#F59E0B]" />
         <span>{activeOption.nativeName}</span>
         <ChevronDown
-          className={`h-3.5 w-3.5 text-slate-400 transition-transform duration-150 ${
+          className={`h-3.5 w-3.5 text-neutral-400 transition-transform duration-150 ${
             open ? 'rotate-180' : ''
           }`}
         />
@@ -59,7 +59,7 @@ export const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({
         <div
           role="listbox"
           aria-label="Available languages"
-          className="absolute right-0 mt-2 w-48 rounded-xl border border-slate-200 dark:border-[#00D4FF]/35 bg-white/95 dark:bg-[#071A3D]/95 backdrop-blur-xl p-1.5 shadow-xl z-50"
+          className="absolute right-0 mt-2 w-48 rounded-xl border border-neutral-200 dark:border-[#F59E0B]/35 bg-white/95 dark:bg-[#141414]/95 backdrop-blur-xl p-1.5 shadow-xl z-50"
         >
           {LANGUAGE_OPTIONS.map((option) => {
             const isSelected = option.code === currentLang;
@@ -75,19 +75,19 @@ export const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({
                 }}
                 className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-xs transition-colors cursor-pointer ${
                   isSelected
-                    ? 'bg-[#0284C7]/10 dark:bg-[#00D4FF]/15 text-[#0284C7] dark:text-[#00D4FF] font-semibold'
-                    : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-[#040D21]/60'
+                    ? 'bg-[#B45309]/10 dark:bg-[#F59E0B]/15 text-[#B45309] dark:text-[#F59E0B] font-semibold'
+                    : 'text-neutral-700 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-[#0A0A0A]/60'
                 }`}
               >
                 <div className="flex items-center gap-2">
-                  <span className="font-mono text-[11px] text-slate-400 dark:text-slate-400 w-5">
+                  <span className="font-mono text-[11px] text-neutral-400 dark:text-neutral-400 w-5">
                     {option.shortLabel}
                   </span>
                   <span>{option.nativeName}</span>
                 </div>
                 <div className="flex items-center gap-1.5">
-                  <span className="text-[10px] text-slate-400">{option.englishName}</span>
-                  {isSelected && <Check className="h-3.5 w-3.5 text-[#0284C7] dark:text-[#00D4FF]" />}
+                  <span className="text-[10px] text-neutral-400">{option.englishName}</span>
+                  {isSelected && <Check className="h-3.5 w-3.5 text-[#B45309] dark:text-[#F59E0B]" />}
                 </div>
               </button>
             );

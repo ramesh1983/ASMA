@@ -322,22 +322,22 @@ export const NavbarSearch: React.FC<NavbarSearchProps> = ({
 
   const getCategoryIcon = (item: SearchResultItem) => {
     if (item.category === 'service') {
-      if (item.id.includes('ai')) return <BrainCircuit className="h-4 w-4 text-[#0284C7] dark:text-[#00D4FF]" />;
-      if (item.id.includes('cloud')) return <Cloud className="h-4 w-4 text-[#0284C7] dark:text-[#00D4FF]" />;
-      if (item.id.includes('cyber')) return <ShieldCheck className="h-4 w-4 text-[#0284C7] dark:text-[#00D4FF]" />;
-      if (item.id.includes('infra')) return <Server className="h-4 w-4 text-[#0284C7] dark:text-[#00D4FF]" />;
-      return <Code2 className="h-4 w-4 text-[#0284C7] dark:text-[#00D4FF]" />;
+      if (item.id.includes('ai')) return <BrainCircuit className="h-4 w-4 text-[#B45309] dark:text-[#F59E0B]" />;
+      if (item.id.includes('cloud')) return <Cloud className="h-4 w-4 text-[#B45309] dark:text-[#F59E0B]" />;
+      if (item.id.includes('cyber')) return <ShieldCheck className="h-4 w-4 text-[#B45309] dark:text-[#F59E0B]" />;
+      if (item.id.includes('infra')) return <Server className="h-4 w-4 text-[#B45309] dark:text-[#F59E0B]" />;
+      return <Code2 className="h-4 w-4 text-[#B45309] dark:text-[#F59E0B]" />;
     }
     if (item.category === 'technology') {
-      return <Cpu className="h-4 w-4 text-[#0284C7] dark:text-[#00FFFF]" />;
+      return <Cpu className="h-4 w-4 text-[#B45309] dark:text-[#FBBF24]" />;
     }
     if (item.category === 'industry') {
-      return <Building2 className="h-4 w-4 text-[#0284C7] dark:text-[#00D4FF]" />;
+      return <Building2 className="h-4 w-4 text-[#B45309] dark:text-[#F59E0B]" />;
     }
     if (item.id.includes('contact')) {
-      return <Phone className="h-4 w-4 text-[#0284C7] dark:text-[#00D4FF]" />;
+      return <Phone className="h-4 w-4 text-[#B45309] dark:text-[#F59E0B]" />;
     }
-    return <Compass className="h-4 w-4 text-[#0284C7] dark:text-[#00D4FF]" />;
+    return <Compass className="h-4 w-4 text-[#B45309] dark:text-[#F59E0B]" />;
   };
 
   const categoryTabs: { id: 'all' | SearchResultCategory; label: string }[] = [
@@ -357,13 +357,13 @@ export const NavbarSearch: React.FC<NavbarSearchProps> = ({
         onClick={handleTriggerOpen}
         aria-label="Search services, technologies, and industries"
         aria-expanded={isOpen}
-        className="inline-flex items-center gap-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-100/80 dark:bg-[#071A3D]/70 hover:border-[#0284C7] dark:hover:border-[#00D4FF]/60 px-2.5 sm:px-3 py-1.5 text-xs font-medium text-slate-600 dark:text-slate-300 transition-colors cursor-pointer whitespace-nowrap"
+        className="inline-flex items-center gap-2 rounded-lg border border-neutral-200 dark:border-neutral-800 bg-neutral-100/80 dark:bg-[#141414]/70 hover:border-[#B45309] dark:hover:border-[#F59E0B]/60 px-2.5 sm:px-3 py-1.5 text-xs font-medium text-neutral-600 dark:text-neutral-300 transition-colors cursor-pointer whitespace-nowrap"
       >
-        <Search className="h-3.5 w-3.5 text-[#0284C7] dark:text-[#00D4FF] shrink-0" />
-        <span className="hidden lg:inline text-slate-500 dark:text-slate-400">
+        <Search className="h-3.5 w-3.5 text-[#B45309] dark:text-[#F59E0B] shrink-0" />
+        <span className="hidden lg:inline text-neutral-500 dark:text-neutral-400">
           Search services, tech...
         </span>
-        <span className="hidden xl:inline-flex items-center rounded border border-slate-300 dark:border-slate-700 bg-white/70 dark:bg-[#040D21]/80 px-1.5 py-0.5 font-mono text-[10px] text-slate-500 dark:text-slate-400">
+        <span className="hidden xl:inline-flex items-center rounded border border-neutral-300 dark:border-neutral-700 bg-white/70 dark:bg-[#0A0A0A]/80 px-1.5 py-0.5 font-mono text-[10px] text-neutral-500 dark:text-neutral-400">
           ⌘K
         </span>
       </button>
@@ -373,11 +373,11 @@ export const NavbarSearch: React.FC<NavbarSearchProps> = ({
         <div
           role="dialog"
           aria-label="Site search"
-          className="fixed inset-x-3 top-16 sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-2.5 z-50 w-auto sm:w-[460px] md:w-[520px] rounded-2xl border border-slate-200 dark:border-[#00D4FF]/35 bg-white/95 dark:bg-[#040D21]/95 backdrop-blur-xl shadow-2xl shadow-slate-950/30 overflow-hidden"
+          className="fixed inset-x-3 top-16 sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-2.5 z-50 w-auto sm:w-[460px] md:w-[520px] rounded-2xl border border-neutral-200 dark:border-[#F59E0B]/35 bg-white/95 dark:bg-[#0A0A0A]/95 backdrop-blur-xl shadow-2xl shadow-neutral-950/30 overflow-hidden"
         >
           {/* Search Input Bar */}
-          <div className="flex items-center gap-2.5 border-b border-slate-200 dark:border-slate-800 px-4 py-3">
-            <Search className="h-4 w-4 text-[#0284C7] dark:text-[#00D4FF] shrink-0" />
+          <div className="flex items-center gap-2.5 border-b border-neutral-200 dark:border-neutral-800 px-4 py-3">
+            <Search className="h-4 w-4 text-[#B45309] dark:text-[#F59E0B] shrink-0" />
             <input
               ref={inputRef}
               type="text"
@@ -386,7 +386,7 @@ export const NavbarSearch: React.FC<NavbarSearchProps> = ({
               onKeyDown={handleInputKeyDown}
               placeholder="Find services, AI, cloud, technologies, or industries..."
               aria-label="Search query"
-              className="w-full bg-transparent text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none"
+              className="w-full bg-transparent text-sm text-neutral-900 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-neutral-500 focus:outline-none"
             />
             {query && (
               <button
@@ -396,7 +396,7 @@ export const NavbarSearch: React.FC<NavbarSearchProps> = ({
                   inputRef.current?.focus();
                 }}
                 aria-label="Clear search query"
-                className="rounded-md p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
+                className="rounded-md p-1 text-neutral-400 hover:text-neutral-600 dark:hover:text-neutral-200 cursor-pointer"
               >
                 <X className="h-3.5 w-3.5" />
               </button>
@@ -405,14 +405,14 @@ export const NavbarSearch: React.FC<NavbarSearchProps> = ({
               type="button"
               onClick={() => setIsOpen(false)}
               aria-label="Close search"
-              className="rounded-md border border-slate-200 dark:border-slate-800 px-1.5 py-0.5 font-mono text-[10px] text-slate-500 dark:text-slate-400 hover:border-[#00D4FF] cursor-pointer"
+              className="rounded-md border border-neutral-200 dark:border-neutral-800 px-1.5 py-0.5 font-mono text-[10px] text-neutral-500 dark:text-neutral-400 hover:border-[#F59E0B] cursor-pointer"
             >
               ESC
             </button>
           </div>
 
           {/* Category Filter Bar */}
-          <div className="flex items-center justify-between gap-2 border-b border-slate-200/80 dark:border-slate-800/80 bg-slate-50/70 dark:bg-[#071A3D]/40 px-4 py-2 overflow-x-auto">
+          <div className="flex items-center justify-between gap-2 border-b border-neutral-200/80 dark:border-neutral-800/80 bg-neutral-50/70 dark:bg-[#141414]/40 px-4 py-2 overflow-x-auto">
             <div className="flex items-center gap-1.5">
               {categoryTabs.map((tab) => {
                 const active = activeCategory === tab.id;
@@ -423,8 +423,8 @@ export const NavbarSearch: React.FC<NavbarSearchProps> = ({
                     onClick={() => setActiveCategory(tab.id)}
                     className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
                       active
-                        ? 'bg-[#071A3D] text-white dark:bg-[#00D4FF] dark:text-[#040D21] font-semibold'
-                        : 'text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800/70'
+                        ? 'bg-[#141414] text-white dark:bg-[#F59E0B] dark:text-[#0A0A0A] font-semibold'
+                        : 'text-neutral-600 dark:text-neutral-300 hover:bg-neutral-200/70 dark:hover:bg-neutral-800/70'
                     }`}
                   >
                     {tab.label}
@@ -432,15 +432,15 @@ export const NavbarSearch: React.FC<NavbarSearchProps> = ({
                 );
               })}
             </div>
-            <span className="font-mono text-[11px] text-slate-400 dark:text-slate-500 whitespace-nowrap">
+            <span className="font-mono text-[11px] text-neutral-400 dark:text-neutral-500 whitespace-nowrap">
               {filteredResults.length} {filteredResults.length === 1 ? 'match' : 'matches'}
             </span>
           </div>
 
           {/* Quick Suggestion Chips when query is empty */}
           {!query.trim() && (
-            <div className="border-b border-slate-200/60 dark:border-slate-800/60 px-4 py-2.5 flex items-center gap-1.5 flex-wrap">
-              <span className="text-[11px] font-mono uppercase tracking-wider text-slate-400 dark:text-slate-500 mr-1">
+            <div className="border-b border-neutral-200/60 dark:border-neutral-800/60 px-4 py-2.5 flex items-center gap-1.5 flex-wrap">
+              <span className="text-[11px] font-mono uppercase tracking-wider text-neutral-400 dark:text-neutral-500 mr-1">
                 Quick Jump:
               </span>
               {quickSuggestions.map((suggestion) => (
@@ -451,7 +451,7 @@ export const NavbarSearch: React.FC<NavbarSearchProps> = ({
                     setQuery(suggestion);
                     inputRef.current?.focus();
                   }}
-                  className="rounded-md border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#071A3D]/60 px-2 py-0.5 text-[11px] font-medium text-slate-600 dark:text-slate-300 hover:border-[#0284C7] dark:hover:border-[#00D4FF] hover:text-[#0284C7] dark:hover:text-[#00D4FF] transition-colors cursor-pointer"
+                  className="rounded-md border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#141414]/60 px-2 py-0.5 text-[11px] font-medium text-neutral-600 dark:text-neutral-300 hover:border-[#B45309] dark:hover:border-[#F59E0B] hover:text-[#B45309] dark:hover:text-[#F59E0B] transition-colors cursor-pointer"
                 >
                   {suggestion}
                 </button>
@@ -460,7 +460,7 @@ export const NavbarSearch: React.FC<NavbarSearchProps> = ({
           )}
 
           {/* Results List */}
-          <div className="max-h-80 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800/60">
+          <div className="max-h-80 overflow-y-auto divide-y divide-neutral-100 dark:divide-neutral-800/60">
             {filteredResults.length > 0 ? (
               filteredResults.map((item, idx) => {
                 const isSelected = idx === selectedIndex;
@@ -472,28 +472,28 @@ export const NavbarSearch: React.FC<NavbarSearchProps> = ({
                     onClick={() => handleSelectResult(item)}
                     className={`w-full text-left px-4 py-3 flex items-start justify-between gap-3 transition-colors cursor-pointer ${
                       isSelected
-                        ? 'bg-[#0284C7]/10 dark:bg-[#00D4FF]/15'
-                        : 'hover:bg-slate-50 dark:hover:bg-[#071A3D]/40'
+                        ? 'bg-[#B45309]/10 dark:bg-[#F59E0B]/15'
+                        : 'hover:bg-neutral-50 dark:hover:bg-[#141414]/40'
                     }`}
                   >
                     <div className="flex items-start gap-3 min-w-0">
-                      <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#071A3D]">
+                      <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#141414]">
                         {getCategoryIcon(item)}
                       </div>
                       <div className="min-w-0">
                         <div className="flex items-center gap-2 flex-wrap">
-                          <span className="font-display text-sm font-bold text-slate-900 dark:text-white truncate">
+                          <span className="font-display text-sm font-bold text-neutral-900 dark:text-white truncate">
                             {item.title}
                           </span>
-                          <span className="rounded bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 font-mono text-[10px] font-medium text-[#0284C7] dark:text-[#00D4FF] whitespace-nowrap">
+                          <span className="rounded bg-neutral-100 dark:bg-neutral-800 px-1.5 py-0.5 font-mono text-[10px] font-medium text-[#B45309] dark:text-[#F59E0B] whitespace-nowrap">
                             {item.badge}
                           </span>
                         </div>
-                        <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-400 line-clamp-1">
+                        <p className="mt-0.5 text-xs text-neutral-600 dark:text-neutral-400 line-clamp-1">
                           {item.subtitle}
                         </p>
                         {item.matchedTag && (
-                          <div className="mt-1 text-[11px] font-mono text-[#0284C7] dark:text-[#00FFFF]">
+                          <div className="mt-1 text-[11px] font-mono text-[#B45309] dark:text-[#FBBF24]">
                             Matches: {item.matchedTag}
                           </div>
                         )}
@@ -502,8 +502,8 @@ export const NavbarSearch: React.FC<NavbarSearchProps> = ({
                     <ArrowRight
                       className={`mt-2 h-4 w-4 shrink-0 transition-transform ${
                         isSelected
-                          ? 'translate-x-0.5 text-[#0284C7] dark:text-[#00D4FF]'
-                          : 'text-slate-300 dark:text-slate-600'
+                          ? 'translate-x-0.5 text-[#B45309] dark:text-[#F59E0B]'
+                          : 'text-neutral-300 dark:text-neutral-600'
                       }`}
                     />
                   </button>
@@ -511,10 +511,10 @@ export const NavbarSearch: React.FC<NavbarSearchProps> = ({
               })
             ) : (
               <div className="px-6 py-10 text-center">
-                <p className="font-display text-sm font-semibold text-slate-800 dark:text-slate-200">
+                <p className="font-display text-sm font-semibold text-neutral-800 dark:text-neutral-200">
                   No matching services, technologies, or industries found for “{query}”
                 </p>
-                <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                <p className="mt-1 text-xs text-neutral-500 dark:text-neutral-400">
                   Try searching for AI, Cloud, Cybersecurity, Kubernetes, Python, Healthcare, or Finance.
                 </p>
               </div>
@@ -522,15 +522,15 @@ export const NavbarSearch: React.FC<NavbarSearchProps> = ({
           </div>
 
           {/* Footer Keyboard Navigation Legend */}
-          <div className="flex items-center justify-between border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#071A3D]/60 px-4 py-2 text-[11px] text-slate-500 dark:text-slate-400">
+          <div className="flex items-center justify-between border-t border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-[#141414]/60 px-4 py-2 text-[11px] text-neutral-500 dark:text-neutral-400">
             <div className="flex items-center gap-3">
               <span className="inline-flex items-center gap-1">
-                <CornerDownLeft className="h-3 w-3 text-[#0284C7] dark:text-[#00D4FF]" />
+                <CornerDownLeft className="h-3 w-3 text-[#B45309] dark:text-[#F59E0B]" />
                 <span>Select</span>
               </span>
               <span>↑↓ Navigate</span>
             </div>
-            <span className="font-mono text-[10px] text-slate-400">
+            <span className="font-mono text-[10px] text-neutral-400">
               ASMA Enterprise Site Index
             </span>
           </div>

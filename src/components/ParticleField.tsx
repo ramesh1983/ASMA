@@ -46,8 +46,8 @@ export const ParticleField: React.FC<ParticleFieldProps> = ({ isDark }) => {
     const renderFrame = () => {
       ctx.clearRect(0, 0, width, height);
 
-      const dotColor = isDark ? 'rgba(0, 212, 255, 0.45)' : 'rgba(2, 132, 199, 0.28)';
-      const lineRGB = isDark ? '0, 212, 255' : '2, 132, 199';
+      const dotColor = isDark ? 'rgba(245, 158, 11, 0.45)' : 'rgba(180, 83, 9, 0.28)';
+      const lineRGB = isDark ? '245, 158, 11' : '180, 83, 9';
 
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
