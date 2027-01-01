@@ -49,6 +49,8 @@ import { LanguageSwitcher } from './components/LanguageSwitcher';
 import { BreadcrumbNav } from './components/BreadcrumbNav';
 import { NavbarSearch } from './components/NavbarSearch';
 import { BackToTopButton } from './components/BackToTopButton';
+import { ProductsPage } from './components/ProductsPage';
+import { ProductExplorerTab } from './data/productsData';
 import { TRANSLATIONS, LanguageCode } from './data/translations';
 import { useSectionSeo, PageId } from './hooks/useSectionSeo';
 import {
@@ -66,7 +68,7 @@ const HERO_IMAGE_PATH = '/src/assets/images/hero_enterprise_obsidian_17982973149
 const ABOUT_IMAGE_PATH = '/src/assets/images/about_innovation_obsidian_1798297315253.jpg';
 const CTA_IMAGE_PATH = '/src/assets/images/cta_infrastructure_obsidian_1798297314922.jpg';
 
-const VALID_PAGES: PageId[] = ['home', 'about', 'services', 'technology', 'industries', 'contact'];
+const VALID_PAGES: PageId[] = ['home', 'about', 'services', 'products', 'technology', 'industries', 'contact'];
 
 function getPageFromHash(): PageId {
   const raw = window.location.hash.replace('#', '').toLowerCase() as PageId;
@@ -94,6 +96,7 @@ export default function App() {
   const [selectedTech, setSelectedTech] = useState<TechStackItem>(TECH_STACK_DATA[0]);
   const [selectedIndustry, setSelectedIndustry] = useState<IndustryItem>(INDUSTRIES_DATA[0]);
   const [aboutTab, setAboutTab] = useState<'mission' | 'vision' | 'governance'>('mission');
+  const [productExplorerTab, setProductExplorerTab] = useState<ProductExplorerTab>('erp-modules');
   const [mapRegion, setMapRegion] = useState<'hq' | 'regional' | 'soc'>('hq');
 
   // Consultation Modal state
@@ -233,6 +236,7 @@ export default function App() {
     { id: 'home', label: t.nav.home },
     { id: 'about', label: t.nav.about },
     { id: 'services', label: t.nav.services },
+    { id: 'products', label: t.nav.products },
     { id: 'technology', label: t.nav.technology },
     { id: 'industries', label: t.nav.industries },
     { id: 'contact', label: t.nav.contact },
@@ -390,6 +394,22 @@ export default function App() {
           onResetSubTopic: serviceFilter !== 'all' ? () => setServiceFilter('all') : undefined,
         };
       }
+      case 'products':
+        return {
+          pageLabel: t.nav.products,
+          subTopicLabel:
+            productExplorerTab === 'erp-modules'
+              ? 'Nexus Cloud ERP · 37 Modules'
+              : productExplorerTab === 'enterprise-ai'
+              ? 'Enterprise, Mobile & AI'
+              : productExplorerTab === 'security'
+              ? 'Keycloak Auth & Tenancy'
+              : 'SRE, Cloud & KEDA',
+          onResetSubTopic:
+            productExplorerTab !== 'erp-modules'
+              ? () => setProductExplorerTab('erp-modules')
+              : undefined,
+        };
       case 'technology':
         return {
           pageLabel: t.nav.technology,
@@ -457,6 +477,10 @@ export default function App() {
               onSelectService={(service: ServiceItem) => {
                 setServiceFilter(service.category);
                 navigateToPage('services');
+              }}
+              onSelectProduct={(tab: ProductExplorerTab) => {
+                setProductExplorerTab(tab);
+                navigateToPage('products');
               }}
               onSelectTechnology={(tech: TechStackItem) => {
                 setTechFilter('All');
@@ -1180,6 +1204,23 @@ export default function App() {
 
               <FaqSection onOpenConsultation={openConsultation} />
               {renderCtaBanner()}
+            </motion.div>
+          )}
+
+          {/* ================= PAGE 3B: PRODUCTS ================= */}
+          {activePage === 'products' && (
+            <motion.div
+              key="page-products"
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.2 }}
+            >
+              <ProductsPage
+                onOpenConsultation={openConsultation}
+                initialExplorerTab={productExplorerTab}
+                labels={t.products}
+              />
             </motion.div>
           )}
 

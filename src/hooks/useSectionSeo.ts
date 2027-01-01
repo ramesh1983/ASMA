@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 
-export type PageId = 'home' | 'about' | 'services' | 'technology' | 'industries' | 'contact';
+export type PageId = 'home' | 'about' | 'services' | 'products' | 'technology' | 'industries' | 'contact';
 
 export interface SectionSeoMetadata {
   sectionId: PageId;
@@ -41,6 +41,16 @@ export const PAGE_SEO_CONFIG: Record<PageId, SectionSeoMetadata> = {
     keywords:
       'Machine Learning Solutions, Predictive Analytics, AWS Azure DevOps, Kubernetes Management, Threat Monitoring SOC, Custom Enterprise Software',
     canonicalPath: '#services',
+  },
+  products: {
+    sectionId: 'products',
+    label: 'Products',
+    title: 'Nexus Cloud ERP – 37-Module AI Education & Enterprise Platform | ASMA Intelligent Systems',
+    description:
+      'Explore Nexus Cloud ERP (ramesh-edunexgen): 37 integrated ERP modules, 18 cloud-native microservices, 15-layer architecture, Keycloak OIDC multi-tenancy, Flutter mobile apps, AI copilots, and AWS EKS + KEDA observability.',
+    keywords:
+      'Nexus Cloud ERP, EduNexus ERP, ramesh-edunexgen, Multi-Tenant Education ERP, School ERP India, TN EMIS UDISE APAAR, Keycloak OIDC RBAC, KEDA Kubernetes ERP, AI Copilot ERP',
+    canonicalPath: '#products',
   },
   technology: {
     sectionId: 'technology',

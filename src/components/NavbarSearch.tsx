@@ -13,6 +13,7 @@ import {
   Compass,
   Phone,
   CornerDownLeft,
+  Layers,
 } from 'lucide-react';
 import {
   SERVICES_DATA,
@@ -22,9 +23,10 @@ import {
   TechStackItem,
   IndustryItem,
 } from '../data/companyData';
+import { PRODUCT_SEARCH_ENTRIES, ProductExplorerTab } from '../data/productsData';
 import { PageId } from '../hooks/useSectionSeo';
 
-export type SearchResultCategory = 'service' | 'technology' | 'industry' | 'page';
+export type SearchResultCategory = 'service' | 'product' | 'technology' | 'industry' | 'page';
 
 export interface SearchResultItem {
   id: string;
@@ -39,6 +41,7 @@ export interface SearchResultItem {
 
 interface NavbarSearchProps {
   onSelectService: (service: ServiceItem) => void;
+  onSelectProduct: (tab: ProductExplorerTab) => void;
   onSelectTechnology: (tech: TechStackItem) => void;
   onSelectIndustry: (industry: IndustryItem) => void;
   onNavigatePage: (page: PageId, subTab?: 'mission' | 'vision' | 'governance') => void;
@@ -46,6 +49,7 @@ interface NavbarSearchProps {
 
 export const NavbarSearch: React.FC<NavbarSearchProps> = ({
   onSelectService,
+  onSelectProduct,
   onSelectTechnology,
   onSelectIndustry,
   onNavigatePage,
@@ -92,6 +96,19 @@ export const NavbarSearch: React.FC<NavbarSearchProps> = ({
           keywords: [cap, service.title, service.shortTitle, service.summary],
           onSelect: () => onSelectService(service),
         });
+      });
+    });
+
+    // 1b. Products (Nexus Cloud ERP / ramesh-edunexgen)
+    PRODUCT_SEARCH_ENTRIES.forEach((prod) => {
+      items.push({
+        id: prod.id,
+        title: prod.title,
+        subtitle: prod.subtitle,
+        badge: prod.badge,
+        category: 'product',
+        keywords: [prod.title, prod.subtitle, prod.badge, ...prod.keywords],
+        onSelect: () => onSelectProduct(prod.targetTab),
       });
     });
 
@@ -174,7 +191,7 @@ export const NavbarSearch: React.FC<NavbarSearchProps> = ({
     );
 
     return items;
-  }, [onSelectService, onSelectTechnology, onSelectIndustry, onNavigatePage]);
+  }, [onSelectService, onSelectProduct, onSelectTechnology, onSelectIndustry, onNavigatePage]);
 
   // Filter and score results based on query and active category tab
   const filteredResults = useMemo(() => {
@@ -189,6 +206,7 @@ export const NavbarSearch: React.FC<NavbarSearchProps> = ({
     if (terms.length === 0) {
       // Default curated showcase when search input is empty
       const defaultIds = [
+        'product-nexus-erp-overview',
         'service-ai-solutions',
         'service-cloud-devops',
         'service-cybersecurity',
@@ -196,7 +214,6 @@ export const NavbarSearch: React.FC<NavbarSearchProps> = ({
         'tech-azure',
         'ind-healthcare',
         'ind-finance',
-        'ind-manufacturing',
       ];
       if (activeCategory === 'all') {
         return categoryFiltered.filter((item) => defaultIds.includes(item.id));
@@ -328,6 +345,9 @@ export const NavbarSearch: React.FC<NavbarSearchProps> = ({
       if (item.id.includes('infra')) return <Server className="h-4 w-4 text-[#B45309] dark:text-[#F59E0B]" />;
       return <Code2 className="h-4 w-4 text-[#B45309] dark:text-[#F59E0B]" />;
     }
+    if (item.category === 'product') {
+      return <Layers className="h-4 w-4 text-[#B45309] dark:text-[#F59E0B]" />;
+    }
     if (item.category === 'technology') {
       return <Cpu className="h-4 w-4 text-[#B45309] dark:text-[#FBBF24]" />;
     }
@@ -343,11 +363,12 @@ export const NavbarSearch: React.FC<NavbarSearchProps> = ({
   const categoryTabs: { id: 'all' | SearchResultCategory; label: string }[] = [
     { id: 'all', label: 'All' },
     { id: 'service', label: 'Services' },
+    { id: 'product', label: 'Products' },
     { id: 'technology', label: 'Technologies' },
     { id: 'industry', label: 'Industries' },
   ];
 
-  const quickSuggestions = ['AI Solutions', 'Kubernetes', 'Healthcare', 'Cybersecurity', 'Azure', 'Finance'];
+  const quickSuggestions = ['Nexus Cloud ERP', 'AI Solutions', 'Keycloak', 'Kubernetes', 'Healthcare', 'KEDA'];
 
   return (
     <div ref={containerRef} className="relative">

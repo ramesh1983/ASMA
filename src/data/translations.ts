@@ -20,10 +20,18 @@ export interface TranslationDictionary {
     home: string;
     about: string;
     services: string;
+    products: string;
     technology: string;
     industries: string;
     contact: string;
     getConsultation: string;
+  };
+  products: {
+    kicker: string;
+    title: string;
+    subtitle: string;
+    ctaDemo: string;
+    ctaExplore: string;
   };
   hero: {
     tagline: string;
@@ -129,10 +137,19 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
       home: 'Home',
       about: 'About',
       services: 'Services',
+      products: 'Products',
       technology: 'Technology',
       industries: 'Industries',
       contact: 'Contact',
       getConsultation: 'Get Consultation',
+    },
+    products: {
+      kicker: 'Flagship Product · Cloud-Native Multi-Tenant ERP',
+      title: 'Nexus Cloud ERP Platform',
+      subtitle:
+        'Built for schools, colleges, and enterprise trusts — combining 37 ERP modules, AI copilots, multi-tenant Keycloak OIDC auth, and AWS EKS + KEDA cloud operations.',
+      ctaDemo: 'Request Product Demo',
+      ctaExplore: 'Explore 37 Modules',
     },
     hero: {
       tagline: 'Intelligence That Drives Innovation',
@@ -254,10 +271,19 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
       home: 'होम',
       about: 'हमारे बारे में',
       services: 'सेवाएं',
+      products: 'उत्पाद',
       technology: 'तकनीक',
       industries: 'उद्योग',
       contact: 'संपर्क करें',
       getConsultation: 'परामर्श लें',
+    },
+    products: {
+      kicker: 'प्रमुख उत्पाद · क्लाउड-नेटिव मल्टी-टेनेंट ERP',
+      title: 'Nexus Cloud ERP प्लेटफॉर्म',
+      subtitle:
+        'स्कूलों, कॉलेजों और एंटरप्राइज ट्रस्टों के लिए निर्मित — 37 ERP मॉड्यूल, AI कोपायलट, मल्टी-टेनेंट Keycloak OIDC प्रमाणीकरण और AWS EKS + KEDA क्लाउड ऑपरेशंस।',
+      ctaDemo: 'उत्पाद डेमो बुक करें',
+      ctaExplore: '37 मॉड्यूल देखें',
     },
     hero: {
       tagline: 'बुद्धिमत्ता जो नवाचार को गति देती है',
@@ -379,10 +405,19 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
       home: 'ಮುಖಪುಟ',
       about: 'ನಮ್ಮ ಬಗ್ಗೆ',
       services: 'ಸೇವೆಗಳು',
+      products: 'ಉತ್ಪನ್ನಗಳು',
       technology: 'ತಂತ್ರಜ್ಞಾನ',
       industries: 'ಉದ್ಯಮಗಳು',
       contact: 'ಸಂಪರ್ಕಿಸಿ',
       getConsultation: 'ಸಮಾಲೋಚನೆ ಪಡೆಯಿರಿ',
+    },
+    products: {
+      kicker: 'ಪ್ರಮುಖ ಉತ್ಪನ್ನ · ಕ್ಲೌಡ್-ನೇಟಿವ್ ಮಲ್ಟಿ-ಟೆನೆಂಟ್ ERP',
+      title: 'Nexus Cloud ERP ಪ್ಲಾಟ್‌ಫಾರ್ಮ್',
+      subtitle:
+        'ಶಾಲೆಗಳು, ಕಾಲೇಜುಗಳು ಮತ್ತು ಎಂಟರ್‌ಪ್ರೈಸ್ ಟ್ರಸ್ಟ್‌ಗಳಿಗಾಗಿ 37 ERP ಮಾಡ್ಯೂಲ್‌ಗಳು, AI ಕೋಪೈಲಟ್, Keycloak OIDC ಮತ್ತು AWS EKS + KEDA ಕ್ಲೌಡ್ ಆಪರೇಷನ್ಸ್.',
+      ctaDemo: 'ಡೆಮೊ ವಿನಂತಿಸಿ',
+      ctaExplore: '37 ಮಾಡ್ಯೂಲ್‌ಗಳನ್ನು ವೀಕ್ಷಿಸಿ',
     },
     hero: {
       tagline: 'ನಾವೀನ್ಯತೆಯನ್ನು ಮುನ್ನಡೆಸುವ ಬುದ್ಧিমತ್ತೆ',
@@ -504,10 +539,19 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
       home: 'முகப்பு',
       about: 'எங்களைப் பற்றி',
       services: 'சேவைகள்',
+      products: 'தயாரிப்புகள்',
       technology: 'தொழில்நுட்பம்',
       industries: 'துறைகள்',
       contact: 'தொடர்பு',
       getConsultation: 'ஆலோசனை பெறுக',
+    },
+    products: {
+      kicker: 'முதன்மை தயாரிப்பு · கிளவுட்-நேட்டிவ் மல்டி-டெனன்ட் ERP',
+      title: 'Nexus Cloud ERP தளம்',
+      subtitle:
+        'பள்ளிகள் மற்றும் கல்லூரிகளுக்கான 37 ERP தொகுதிகள், AI கோபைலட், Keycloak OIDC பாதுகாப்பு மற்றும் AWS EKS + KEDA கிளவுட் செயல்பாடுகள்.',
+      ctaDemo: 'டெமோ கோரவும்',
+      ctaExplore: '37 தொகுதிகளை ஆராய்க',
     },
     hero: {
       tagline: 'புதுமையை இயக்கும் நுண்ணறிவு',
@@ -629,10 +673,19 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
       home: 'హోమ్',
       about: 'మా గురించి',
       services: 'సేవలు',
+      products: 'ఉత్పత్తులు',
       technology: 'టెక్నాలజీ',
       industries: 'రంగాలు',
       contact: 'సంప్రదించండి',
       getConsultation: 'సంప్రదింపు పొందండి',
+    },
+    products: {
+      kicker: 'ప్రధాన ఉత్పత్తి · క్లౌడ్-నేటివ్ మల్టీ-టెనెంట్ ERP',
+      title: 'Nexus Cloud ERP ప్లాట్‌ఫారమ్',
+      subtitle:
+        'పాఠశాలలు మరియు కళాశాలల కోసం 37 ERP మాడ్యూల్స్, AI కోపైలట్, Keycloak OIDC భద్రత మరియు AWS EKS + KEDA క్లౌడ్ ఆపరేషన్స్.',
+      ctaDemo: 'డెమో అభ్యర్థించండి',
+      ctaExplore: '37 మాడ్యూల్స్ చూడండి',
     },
     hero: {
       tagline: 'ఆవిష్కరణను నడిపించే మేధస్సు',
